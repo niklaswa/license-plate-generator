@@ -75,6 +75,7 @@ export interface Translations {
   
   // Plate styles
   styleNormal: string;
+  styleAcrylic: string;
   style3DBlack: string;
   style3DCarbon: string;
   style3DBlackMatte: string;
@@ -144,6 +145,7 @@ const translations: Record<Language, Translations> = {
     widthStandard: 'Standard (520mm)',
     widthCompact: 'Kompakt',
     styleNormal: 'Normal (weiß)',
+    styleAcrylic: 'Acryl (glänzend)',
     style3DBlack: '3D Schwarz glänzend',
     style3DCarbon: '3D Carbon glänzend',
     style3DBlackMatte: '3D Schwarz matt',
@@ -202,6 +204,7 @@ const translations: Record<Language, Translations> = {
     widthStandard: 'Standard (520mm)',
     widthCompact: 'Compact',
     styleNormal: 'Normal (white)',
+    styleAcrylic: 'Acrylic (glossy)',
     style3DBlack: '3D Black glossy',
     style3DCarbon: '3D Carbon glossy',
     style3DBlackMatte: '3D Black matte',
@@ -260,6 +263,7 @@ const translations: Record<Language, Translations> = {
     widthStandard: 'Standard (520mm)',
     widthCompact: 'Compact',
     styleNormal: 'Normal (blanc)',
+    styleAcrylic: 'Acrylique (brillant)',
     style3DBlack: '3D Noir brillant',
     style3DCarbon: '3D Carbone brillant',
     style3DBlackMatte: '3D Noir mat',
@@ -318,6 +322,7 @@ const translations: Record<Language, Translations> = {
     widthStandard: 'Estándar (520mm)',
     widthCompact: 'Compacto',
     styleNormal: 'Normal (blanco)',
+    styleAcrylic: 'Acrílico (brillante)',
     style3DBlack: '3D Negro brillante',
     style3DCarbon: '3D Carbono brillante',
     style3DBlackMatte: '3D Negro mate',
@@ -376,6 +381,7 @@ const translations: Record<Language, Translations> = {
     widthStandard: 'Standard (520mm)',
     widthCompact: 'Compatto',
     styleNormal: 'Normale (bianco)',
+    styleAcrylic: 'Acrilico (lucido)',
     style3DBlack: '3D Nero lucido',
     style3DCarbon: '3D Carbonio lucido',
     style3DBlackMatte: '3D Nero opaco',
@@ -434,6 +440,7 @@ const translations: Record<Language, Translations> = {
     widthStandard: 'Standaard (520mm)',
     widthCompact: 'Compact',
     styleNormal: 'Normaal (wit)',
+    styleAcrylic: 'Acryl (glanzend)',
     style3DBlack: '3D Zwart glanzend',
     style3DCarbon: '3D Carbon glanzend',
     style3DBlackMatte: '3D Zwart mat',
@@ -499,6 +506,7 @@ const translations: Record<Language, Translations> = {
     widthStandard: 'Standardowa (520mm)',
     widthCompact: 'Kompaktowa',
     styleNormal: 'Normalna (biała)',
+    styleAcrylic: 'Akrylowa (błyszcząca)',
     style3DBlack: '3D Czarna błyszcząca',
     style3DCarbon: '3D Carbon błyszczący',
     style3DBlackMatte: '3D Czarna matowa',
@@ -557,6 +565,7 @@ const translations: Record<Language, Translations> = {
     widthStandard: 'Padrão (520mm)',
     widthCompact: 'Compacto',
     styleNormal: 'Normal (branco)',
+    styleAcrylic: 'Acrílico (brilhante)',
     style3DBlack: '3D Preto brilhante',
     style3DCarbon: '3D Carbono brilhante',
     style3DBlackMatte: '3D Preto mate',
@@ -608,6 +617,7 @@ const translations: Record<Language, Translations> = {
     widthStandard: 'Standard (520mm)',
     widthCompact: 'Kompakt',
     styleNormal: 'Normal (vit)',
+    styleAcrylic: 'Akryl (blank)',
     style3DBlack: '3D Svart blank',
     style3DCarbon: '3D Kolfiber blank',
     style3DBlackMatte: '3D Svart matt',
@@ -666,6 +676,7 @@ const translations: Record<Language, Translations> = {
     widthStandard: 'Standardní (520mm)',
     widthCompact: 'Kompaktní',
     styleNormal: 'Normální (bílá)',
+    styleAcrylic: 'Akrylát (lesklý)',
     style3DBlack: '3D Černá lesklá',
     style3DCarbon: '3D Karbon lesklý',
     style3DBlackMatte: '3D Černá matná',
@@ -717,6 +728,7 @@ const translations: Record<Language, Translations> = {
     widthStandard: 'Standard (520mm)',
     widthCompact: 'Kompaktno',
     styleNormal: 'Normalno (bijelo)',
+    styleAcrylic: 'Akril (sjajno)',
     style3DBlack: '3D crna sjajno',
     style3DCarbon: '3D karbonski sjajno',
     style3DBlackMatte: '3D crno mat',
