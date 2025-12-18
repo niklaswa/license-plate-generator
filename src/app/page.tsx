@@ -1,4 +1,4 @@
-import PlateGenerator from '@/components/PlateGenerator';
+import PlateGenerator from '@/components/plate/PlateGenerator';
 
 export default function Home() {
   return (
