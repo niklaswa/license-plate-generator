@@ -331,12 +331,141 @@ export default function PlateGenerator() {
       const exportHeight = Math.round(exportWidth / aspectRatio);
       console.debug('[Export] Export dimensions:', { exportWidth, exportHeight, aspectRatio });
       
-      // Use modern-screenshot - Safari compatible
-      // First capture at original size, then resize
-      console.debug('[Export] Starting modern-screenshot conversion...');
-      const fullDataUrl = await domToPng(plateRef.current, {
-        scale: 3,
-      });
+      // Detect Firefox
+      const isFirefox = navigator.userAgent.toLowerCase().includes('firefox');
+      console.debug('[Export] Browser:', isFirefox ? 'Firefox' : 'Other');
+      
+      let fullDataUrl: string;
+      
+      if (isFirefox) {
+        // Firefox-specific: Serialize DOM to SVG with embedded resources, then render to canvas
+        console.debug('[Export] Using Firefox-specific foreignObject approach...');
+        
+        // Helper to convert URL to data URL
+        const urlToDataUrl = async (url: string): Promise<string> => {
+          const response = await fetch(url);
+          const blob = await response.blob();
+          return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(reader.result as string);
+            reader.readAsDataURL(blob);
+          });
+        };
+        
+        // Clone the element
+        const clone = plateRef.current.cloneNode(true) as HTMLElement;
+        
+        // Process all SVG <image> elements - convert to embedded data URLs
+        const svgImages = clone.querySelectorAll('svg image');
+        console.debug('[Export] Processing', svgImages.length, 'SVG images');
+        
+        for (const svgImg of svgImages) {
+          const href = svgImg.getAttribute('href') || svgImg.getAttributeNS('http://www.w3.org/1999/xlink', 'href');
+          if (href && !href.startsWith('data:')) {
+            try {
+              // Fetch SVG and convert to data URL
+              const fullUrl = href.startsWith('/') ? window.location.origin + href : href;
+              console.debug('[Export] Converting to data URL:', fullUrl);
+              const dataUrl = await urlToDataUrl(fullUrl);
+              svgImg.setAttribute('href', dataUrl);
+              svgImg.removeAttribute('xlink:href');
+              console.debug('[Export] Embedded SVG image');
+            } catch (e) {
+              console.debug('[Export] Failed to embed:', href, e);
+            }
+          }
+        }
+        
+        // Process all <img> elements
+        const imgElements = clone.querySelectorAll('img');
+        for (const img of imgElements) {
+          const src = img.getAttribute('src');
+          if (src && !src.startsWith('data:')) {
+            try {
+              const fullUrl = src.startsWith('/') ? window.location.origin + src : src;
+              const dataUrl = await urlToDataUrl(fullUrl);
+              img.setAttribute('src', dataUrl);
+            } catch (e) {
+              console.debug('[Export] Failed to embed img:', src, e);
+            }
+          }
+        }
+        
+        // Get all computed styles and inline them
+        const inlineStyles = (source: Element, target: Element) => {
+          const computedStyle = window.getComputedStyle(source);
+          let styleString = '';
+          for (let i = 0; i < computedStyle.length; i++) {
+            const prop = computedStyle[i];
+            styleString += `${prop}:${computedStyle.getPropertyValue(prop)};`;
+          }
+          (target as HTMLElement).setAttribute('style', styleString);
+          
+          const sourceChildren = source.children;
+          const targetChildren = target.children;
+          for (let i = 0; i < sourceChildren.length; i++) {
+            inlineStyles(sourceChildren[i], targetChildren[i]);
+          }
+        };
+        
+        // Inline all styles from original to clone
+        inlineStyles(plateRef.current, clone);
+        
+        // Serialize to HTML string
+        const htmlString = clone.outerHTML;
+        
+        // Create SVG with foreignObject
+        const svgString = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="${domWidth}" height="${domHeight}">
+            <foreignObject width="100%" height="100%">
+              <div xmlns="http://www.w3.org/1999/xhtml">
+                ${htmlString}
+              </div>
+            </foreignObject>
+          </svg>
+        `;
+        
+        // Convert SVG string to data URL
+        const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+        const svgUrl = URL.createObjectURL(svgBlob);
+        
+        // Load SVG into image
+        const img = new Image();
+        img.width = domWidth;
+        img.height = domHeight;
+        
+        await new Promise<void>((resolve, reject) => {
+          img.onload = () => resolve();
+          img.onerror = (e) => {
+            console.debug('[Export] SVG load error:', e);
+            reject(e);
+          };
+          img.src = svgUrl;
+        });
+        
+        // Draw to canvas at high resolution
+        const scale = 3;
+        const canvas = document.createElement('canvas');
+        canvas.width = domWidth * scale;
+        canvas.height = domHeight * scale;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('No canvas context');
+        
+        ctx.scale(scale, scale);
+        ctx.drawImage(img, 0, 0);
+        
+        URL.revokeObjectURL(svgUrl);
+        
+        fullDataUrl = canvas.toDataURL('image/png');
+        console.debug('[Export] Firefox export complete, length:', fullDataUrl.length);
+      } else {
+        // Non-Firefox browsers: use standard domToPng
+        console.debug('[Export] Using standard export method...');
+        fullDataUrl = await domToPng(plateRef.current, {
+          scale: 3,
+        });
+        console.debug('[Export] Full image captured, length:', fullDataUrl.length);
+      }
       console.debug('[Export] Full image captured, length:', fullDataUrl.length);
       
       // Load and resize
