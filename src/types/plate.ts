@@ -1,16 +1,31 @@
-export type PlateWidth = 'compact' | 'standard';
-export type PlateSuffix = '' | 'E' | 'H';  // E = Elektro, H = Historisch (Oldtimer)
-export type PlateStyle = 'normal' | 'acrylic' | '3d-black-matte' | '3d-black-glossy' | '3d-carbon-matte' | '3d-carbon-glossy';
-export type PlateType = 'normal' | 'personalized';
-export type DanishVariant = 'classic' | 'eu'; // Classic white edge vs. Euroband
-export type DanishPlateType = 'type1' | 'type3'; // Type 1 (504x120) vs. Type 3/5 (240x165)
-
 // Seasonal plate months (1-12)
 export interface SeasonalPlate {
   startMonth: number;  // 1-12
   endMonth: number;    // 1-12
 }
 
+export const PLATE_SUFFIXES = [
+  '',
+  'E', // E = Elektro
+  'H', // H = Historisch (Oldtimer)
+];
+export type PlateSuffix = typeof PLATE_SUFFIXES[number];  
+
+export const PLATE_WIDTHS = [
+  'compact',
+  'standard',
+] as const;
+export type PlateWidth = typeof PLATE_WIDTHS[number];
+
+export const PLATE_STYLES = [
+  'normal',
+  'acrylic',
+  '3d-black-matte',
+  '3d-black-glossy',
+  '3d-carbon-matte',
+  '3d-carbon-glossy',
+] as const;
+export type PlateStyle = typeof PLATE_STYLES[number];
 export const PLATE_STYLE_NAMES: Record<PlateStyle, string> = {
   'normal': 'Normal (Standard)',
   'acrylic': 'Acryl (Glänzend)',
@@ -18,41 +33,62 @@ export const PLATE_STYLE_NAMES: Record<PlateStyle, string> = {
   '3d-black-glossy': '3D Schwarz Glänzend',
   '3d-carbon-matte': '3D Carbon Matt',
   '3d-carbon-glossy': '3D Carbon Glänzend',
-};
+} as const;
+
+export const PLATE_TYPES = [
+  'normal',
+  'personalized',
+] as const;
+export type PlateType = typeof PLATE_TYPES[number];
+
+// Classic white edge vs. Euroband
+export const DANISH_VARIANTS = [
+  'classic',
+  'eu',
+] as const; 
+export type DanishVariant = typeof DANISH_VARIANTS[number];
+
+export const DANISH_PLATE_TYPES = [
+  'type1', // Type 1 (504x120)
+  'type3', // Type 3/5 (240x165)
+] as const;
+export type DanishPlateType = typeof DANISH_PLATE_TYPES[number];
 
 // EU Countries + Switzerland + UK
-export type Country = 
-  | 'D'   // Germany
-  | 'A'   // Austria
-  | 'B'   // Belgium
-  | 'BG'  // Bulgaria
-  | 'CH'  // Switzerland
-  | 'HR'  // Croatia
-  | 'CY'  // Cyprus
-  | 'CZ'  // Czech Republic
-  | 'DK'  // Denmark
-  | 'EST' // Estonia
-  | 'FIN' // Finland
-  | 'F'   // France
-  | 'GB'  // United Kingdom
-  | 'GR'  // Greece
-  | 'H'   // Hungary
-  | 'IRL' // Ireland
-  | 'I'   // Italy
-  | 'LV'  // Latvia
-  | 'LT'  // Lithuania
-  | 'L'   // Luxembourg
-  | 'M'   // Malta
-  | 'NL'  // Netherlands
-  | 'PL'  // Poland
-  | 'P'   // Portugal
-  | 'RO'  // Romania
-  | 'SK'  // Slovakia
-  | 'SLO' // Slovenia
-  | 'E'   // Spain
-  | 'N'   // Norway
-  | 'S'   // Sweden
-  | 'FL'; // Liechtenstein
+export const COUNTRIES = [
+  'D',   // Germany
+  'A',   // Austria
+  'B',   // Belgium
+  'BG',  // Bulgaria
+  'CH',  // Switzerland
+  'HR',  // Croatia
+  'CY',  // Cyprus
+  'CZ',  // Czech Republic
+  'DK',  // Denmark
+  'EST', // Estonia
+  'FIN', // Finland
+  'F',   // France
+  'GB',  // United Kingdom
+  'GR',  // Greece
+  'H',   // Hungary
+  'IRL', // Ireland
+  'I',   // Italy
+  'LV',  // Latvia
+  'LT',  // Lithuania
+  'L',   // Luxembourg
+  'M',   // Malta
+  'NL',  // Netherlands
+  'PL',  // Poland
+  'P',   // Portugal
+  'RO',  // Romania
+  'SK',  // Slovakia
+  'SLO', // Slovenia
+  'E',   // Spain
+  'N',   // Norway
+  'S',   // Sweden
+  'FL'   // Liechtenstein
+] as const;
+export type Country = typeof COUNTRIES[number];
 
 export const EU_COUNTRY_NAMES: Record<Country, string> = {
   'D': 'Deutschland',
@@ -241,4 +277,24 @@ export const SWISS_CANTON_NAMES: Record<SwissCanton, string> = {
   VS: 'Wallis',
   ZG: 'Zug',
   ZH: 'Zürich',
+};
+
+// Runtime arrays derived from Record objects
+export const GERMAN_STATES = Object.keys(STATE_NAMES) as GermanState[];
+export const AUSTRIAN_STATES = Object.keys(AUSTRIAN_STATE_NAMES) as AustrianState[];
+export const SWISS_CANTONS = Object.keys(SWISS_CANTON_NAMES) as SwissCanton[];
+export const HUNGARIAN_STATES: HungarianState[] = ['HU'];
+export const SLOVAK_STATES: SlovakState[] = ['SK'];
+export const LIECHTENSTEIN_STATES: LiechtensteinState[] = ['FL'];
+export const CROATIAN_STATES: CroatianState[] = ['HR'];
+
+// Lookup: country code → valid state values
+export const VALID_STATES_BY_COUNTRY: Partial<Record<Country, readonly string[]>> = {
+  D: GERMAN_STATES,
+  A: AUSTRIAN_STATES,
+  CH: SWISS_CANTONS,
+  H: HUNGARIAN_STATES,
+  SK: SLOVAK_STATES,
+  FL: LIECHTENSTEIN_STATES,
+  HR: CROATIAN_STATES,
 };

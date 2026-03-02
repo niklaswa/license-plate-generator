@@ -2,15 +2,31 @@
   "name": "license-plate-gen",
   "version": "0.1.0",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/niklaswa/license-plate-generator.git"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "bin": {
+    "license-plate-gen": "./out-cli/index.js"
+  },
+  "files": [
+    "out-cli/",
+    "out/"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:cli": "npm run build && esbuild cli/index.ts --bundle --platform=node --outdir=out-cli --format=esm --packages=external && cp -r out out-cli/web",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:cli": "vitest run cli"
   },
   "dependencies": {
     "modern-screenshot": "^4.6.7",
     "next": "16.0.10",
+    "puppeteer": "^24.6.0",
     "react": "19.2.1",
     "react-dom": "19.2.1"
   },
@@ -20,9 +36,11 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "esbuild": "^0.25.0",
     "eslint": "^9",
     "eslint-config-next": "16.0.10",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.0.18"
   }
 }

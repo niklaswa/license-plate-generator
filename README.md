@@ -50,19 +50,45 @@ A Next.js application for generating EU license plates as PNG images – optimiz
 - **PNG Export**: Optimized at 420×100-200px for Tesla's license plate display
 - **URL State**: Shareable configuration via URL hash
 
+### 🖥️ CLI
+Generate license plate PNGs from the command line — no browser required (uses Puppeteer under the hood).
+
+```bash
+# Single plate
+license-plate-gen -c D --city-code M --letters AB --numbers 1234 -o german.png
+
+# Batch mode
+license-plate-gen --batch plates.json --outdir ./output
+
+# Output as base64
+license-plate-gen -c NL --text "AB-123-C" --base64
+```
+
+Supports all the same options as the web app: country, style, colors, scale, and more. Run `license-plate-gen --help` for the full list.
+
+**Batch mode** accepts a JSON file with an array of plates to generate at once:
+```json
+[
+  { "filename": "german.png", "config": { "country": "D", "cityCode": "M", "letters": "AB", "numbers": "1234" } },
+  { "filename": "dutch.png", "config": { "country": "NL", "plateText": "AB-123-C" } },
+  { "filename": "uk.png", "scale": 5, "config": { "country": "GB", "plateText": "AB12 CDE", "showUKFlag": true } }
+]
+```
+
 ## Technology Stack
 
 - **Framework**: Next.js 16 with App Router
 - **Language**: TypeScript
 - **UI**: React 19 with Tailwind CSS 4
 - **Screenshot**: modern-screenshot for cross-browser PNG export
+- **CLI**: Node.js with Puppeteer for headless rendering
 - **Font**: EuroPlate TTF (FE-Schrift), TRATEX (closest publicly available match for Swedish plates)
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ installed
+- Node.js 20+ installed
 - npm or yarn
 
 ### Installation
@@ -82,6 +108,25 @@ The app will be available at [http://localhost:3000](http://localhost:3000)
 ```bash
 npm run build
 npm start
+```
+
+### CLI Usage
+
+The CLI requires the web app to be built first (it serves the static export locally):
+
+```bash
+# Build the web app + CLI
+npm run build
+npm run build:cli
+
+# Generate a plate
+node out-cli/index.js -c D --city-code M --letters AB --numbers 1234 -o plate.png
+```
+
+Or install globally via npm:
+```bash
+npm install -g license-plate-gen
+license-plate-gen --help
 ```
 
 ## License
