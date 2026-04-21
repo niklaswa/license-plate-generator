@@ -102,6 +102,7 @@ export interface PlateConfig {
   isEV: boolean;           // Electric vehicle - green band for UK
   danishVariant: DanishVariant; // Classic (no EU strip) or Euroband
   danishPlateType: DanishPlateType; // Plate shape for Denmark (Type 1 vs. Type 3/5)
+  plateFont: import('@/lib/plateFonts').PlateFontId; // Auto by country, or manual override
   
   // German-specific settings
   cityCode: string;        // e.g., "M", "B", "HH" or "Y" for military (auto-detected)

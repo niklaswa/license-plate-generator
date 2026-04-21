@@ -43,6 +43,7 @@ A Next.js application for generating EU license plates as PNG images – optimiz
 - **Plate Width**: Standard (520mm) or compact
 - **Plate Styles**: Normal, 3D Black (matte/glossy), 3D Carbon (matte/glossy)
 - **Plate Types**: Normal or Personalized (Swedish plates only)
+- **Plate Font Type**: Auto by country or manual override (FE-Schrift, DIN 1451, Tratex, Charles Wright, etc.)
 - **Custom Colors**: Configurable font and background colors
 - **EuroPlate Font**: Authentic appearance with FE-Schrift typeface
 
@@ -57,6 +58,21 @@ A Next.js application for generating EU license plates as PNG images – optimiz
 - **UI**: React 19 with Tailwind CSS 4
 - **Screenshot**: modern-screenshot for cross-browser PNG export
 - **Font**: EuroPlate TTF (FE-Schrift), TRATEX (closest publicly available match for Swedish plates)
+
+## Official Plate Font Mapping (Best Effort)
+
+The app now includes a country-by-country font registry in `src/lib/plateFonts.ts`.
+
+- **Official + widely documented**:
+  - Germany (`D`): FE-Schrift
+  - UK (`GB`): Charles Wright 2001
+  - Sweden (`S`): Official Transportstyrelsen alphabet (fallback: Tratex)
+- **DIN-like national standards** (fallback in app: DIN 1451 family):
+  - Austria, Czechia, Switzerland, Croatia, Hungary, Slovakia, Denmark, Finland, Estonia, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovenia, Spain, Italy, Ireland, Norway, Liechtenstein
+- **Government-defined national alphabets without a public official font file** (fallback in app: FE-Schrift/DIN-like depending on country):
+  - Belgium, Bulgaria, Cyprus, France, Greece
+
+Many registration authorities define character geometry in legal/technical documents but do not ship an official desktop font. For these countries, the app uses the closest available public typeface as a visual approximation.
 
 ## Getting Started
 

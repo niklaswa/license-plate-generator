@@ -5,6 +5,7 @@ import { domToPng } from 'modern-screenshot';
 import { GermanPlateConfig, GermanState, STATE_NAMES, AustrianState, AUSTRIAN_STATE_NAMES, HungarianState, SlovakState, SwissCanton, SWISS_CANTON_NAMES, PlateWidth, PlateSuffix, PlateStyle, PlateType, Country, DanishVariant, DanishPlateType } from '@/types/plate';
 import LicensePlate from './LicensePlate';
 import { useTranslation, Language, LANGUAGE_NAMES, LANGUAGE_FLAGS, SUPPORTED_LANGUAGES } from '@/i18n';
+import { COUNTRY_PLATE_FONTS, PLATE_FONT_DEFINITIONS, PlateFontId } from '@/lib/plateFonts';
 
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -122,6 +123,7 @@ const DEFAULT_CONFIG: GermanPlateConfig = {
   isEV: false,
   danishVariant: 'eu',
   danishPlateType: 'type1',
+  plateFont: 'auto',
 };
 
 // Parse config from URL hash
@@ -170,6 +172,7 @@ function parseConfigFromHash(): GermanPlateConfig {
     isEV: params.get('ev') === '1',
     danishVariant,
     danishPlateType,
+    plateFont: (params.get('fontType') as PlateFontId) || DEFAULT_CONFIG.plateFont,
   };
 }
 
@@ -202,6 +205,7 @@ function configToHash(config: GermanPlateConfig): string {
   if (config.isEV) params.set('ev', '1');
   if (config.danishVariant !== DEFAULT_CONFIG.danishVariant) params.set('dkStyle', config.danishVariant);
   if (config.danishPlateType !== DEFAULT_CONFIG.danishPlateType) params.set('dkType', config.danishPlateType);
+  if (config.plateFont !== DEFAULT_CONFIG.plateFont) params.set('fontType', config.plateFont);
   return params.toString();
 }
 
@@ -905,6 +909,34 @@ export default function PlateGenerator() {
                   className="modern-input flex-1"
                   placeholder="#000000"
                 />
+              </div>
+            </div>
+
+            {/* Plate Font Type */}
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-2">
+                {t.plateFontType}
+              </label>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                <select
+                  value={config.plateFont}
+                  onChange={(e) => handleChange('plateFont', e.target.value as PlateFontId)}
+                  className="modern-select"
+                >
+                  <option value="auto">
+                    {t.plateFontAuto} ({COUNTRY_PLATE_FONTS[config.country].officialFont})
+                  </option>
+                  {Object.entries(PLATE_FONT_DEFINITIONS).map(([id, def]) => (
+                    <option key={id} value={id}>
+                      {def.label}
+                    </option>
+                  ))}
+                </select>
+                <div className="rounded-xl border border-gray-200 dark:border-gray-700 px-3 py-2 text-xs text-gray-600 dark:text-gray-300">
+                  {t.plateFontOfficialFor} {config.country}: {COUNTRY_PLATE_FONTS[config.country].officialFont}
+                  <br />
+                  {COUNTRY_PLATE_FONTS[config.country].sourceNote}
+                </div>
               </div>
             </div>
 

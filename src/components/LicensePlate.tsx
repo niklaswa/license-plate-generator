@@ -15,6 +15,7 @@ import SwissCoatOfArms from './plaketten/SwissCoatOfArms';
 import SwissCantonPlakette from './plaketten/SwissCantonPlakette';
 import HUPlakette from './plaketten/HUPlakette';
 import BundeswehrPlakette from './plaketten/BundeswehrPlakette';
+import { getPlateFontFamily } from '@/lib/plateFonts';
 
 interface LicensePlateProps {
   config: GermanPlateConfig;
@@ -123,6 +124,8 @@ const LicensePlate = forwardRef<HTMLDivElement, LicensePlateProps>(
       setTilt({ rotateX: 0, rotateY: 0 });
     };
     
+    const plateFontFamily = getPlateFontFamily(country, config.plateFont);
+
     // Wait for fonts to load
     useEffect(() => {
       if (typeof document !== 'undefined' && document.fonts) {
@@ -134,6 +137,9 @@ const LicensePlate = forwardRef<HTMLDivElement, LicensePlateProps>(
           document.fonts.load('105px UKNumberPlate'),
           document.fonts.load('600 105px MyriadPro')
         ];
+        if (config.plateFont !== 'auto') {
+          fontPromises.push(document.fonts.load(`105px ${plateFontFamily}`));
+        }
         
         Promise.all(fontPromises).then(() => {
           setFontLoaded(true);
@@ -146,7 +152,7 @@ const LicensePlate = forwardRef<HTMLDivElement, LicensePlateProps>(
         // Fallback for browsers without font loading API
         setTimeout(() => setFontLoaded(true), 100);
       }
-    }, []);
+    }, [config.plateFont, plateFontFamily]);
     
     // Plate dimensions (use country-specific sizes for realism)
     const baseSize = getBasePlateSize(config);
@@ -238,22 +244,13 @@ const LicensePlate = forwardRef<HTMLDivElement, LicensePlateProps>(
     }
   }, [contentKey, availableWidth, scale, fontLoaded, width, euBandWidth, effectiveEuBandWidth, borderWidth, framePadding, contentPadding, country === 'D', seasonalPlate, minCompactWidth, countryFeatures.hasRightBand, standardWidth, minCompressionRatio]);
     
-    // Select font based on country
-    const getFontFamily = () => {
-      if (country === 'S') return 'Tratex, Normal';
-      if (country === 'N') return 'MyriadPro, sans-serif';
-      if (country === 'GB') return 'UKNumberPlate, sans-serif';
-      if (country === 'A' || country === 'CZ') return '"Alte DIN 1451", sans-serif';
-      return 'EuroPlate, sans-serif';
-    };
-    
     const baseLetterSpacing = country === 'DK' ? 1.2 * scale : 2 * scale;
     const baseTextStyle: React.CSSProperties = {
       fontSize: `${fontSize}px`,
       fontWeight: 'normal',
       letterSpacing: `${baseLetterSpacing}px`,
       whiteSpace: 'nowrap',
-      fontFamily: getFontFamily(),
+      fontFamily: plateFontFamily,
     };
     
     // Carbon fiber pattern - woven checkerboard
@@ -375,7 +372,7 @@ const LicensePlate = forwardRef<HTMLDivElement, LicensePlateProps>(
               border: `${borderWidth}px solid ${plateBorderColor}`,
               borderRadius: `${8 * scale}px`,
               padding: `${framePadding}px`,
-              fontFamily: getFontFamily(),
+              fontFamily: plateFontFamily,
               transformStyle: 'preserve-3d',
               overflow: 'hidden',
               boxShadow: styles.is3D 
