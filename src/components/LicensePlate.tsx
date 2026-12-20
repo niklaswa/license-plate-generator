@@ -1,10 +1,11 @@
 'use client';
 
 import React, { forwardRef, useRef, useState, useLayoutEffect, useEffect } from 'react';
-import { GermanPlateConfig, PlateStyle, GermanState, AustrianState, SwissCanton } from '@/types/plate';
+import { GermanPlateConfig, GermanState, AustrianState, SwissCanton, Country } from '@/types/plate';
 import EUBand from './bands/EUBand';
 import UKBand from './bands/UKBand';
 import NorwayBand from './bands/NorwayBand';
+import PlateStripes from './plate/PlateStripes';
 import StatePlakette from './plaketten/StatePlakette';
 import AustrianStatePlakette from './plaketten/AustrianStatePlakette';
 import CroatianCoatOfArms from './plaketten/CroatianCoatOfArms';
@@ -16,82 +17,21 @@ import SwissCantonPlakette from './plaketten/SwissCantonPlakette';
 import HUPlakette from './plaketten/HUPlakette';
 import BundeswehrPlakette from './plaketten/BundeswehrPlakette';
 import { getPlateFontFamily } from '@/lib/plateFonts';
+import { getPlateStyles, getCountryFeatures, getBasePlateSize, calculateCompactWidth } from '@/lib/plateGeometry';
 
 interface LicensePlateProps {
   config: GermanPlateConfig;
   scale?: number;
 }
 
-// Get styles based on plate style
-function getPlateStyles(style: PlateStyle, scale: number) {
-  const is3D = style !== 'normal' && style !== 'acrylic';
-  const isAcrylic = style === 'acrylic';
-  const isGlossy = style.includes('glossy');
-  const isCarbon = style.includes('carbon');
-  const isBlack = style.includes('black');
-  
-  const borderColor = isAcrylic ? 'transparent' : '#000';
-  
-  // Text shadow - glossy has inner edge highlights for embossed look
-  const textShadow = is3D 
-    ? isGlossy
-      ? `
-        ${-1 * scale}px ${-1 * scale}px ${0}px rgba(255,255,255,0.6),
-        ${-0.5 * scale}px ${-0.5 * scale}px ${0}px rgba(255,255,255,0.4),
-        ${0.5 * scale}px ${0.5 * scale}px ${0}px rgba(0,0,0,0.3),
-        ${1 * scale}px ${1 * scale}px ${0}px rgba(0,0,0,0.4),
-        ${2 * scale}px ${2 * scale}px ${0}px rgba(0,0,0,0.3),
-        ${3 * scale}px ${3 * scale}px ${1 * scale}px rgba(0,0,0,0.2)
-      `
-      : `
-        ${1 * scale}px ${1 * scale}px ${0}px rgba(0,0,0,0.5),
-        ${2 * scale}px ${2 * scale}px ${0}px rgba(0,0,0,0.4),
-        ${3 * scale}px ${3 * scale}px ${0}px rgba(0,0,0,0.3)
-      `
-    : 'none';
-  
-  return { borderColor, textShadow, is3D, isAcrylic, isGlossy, isCarbon, isBlack };
-}
-
-// Country-specific plate features (visual elements, not colors - those come from config)
-function getCountryFeatures(country: string): { 
-  hasRedStripes: boolean;      // Austria
-  hasRedBlueStripes: boolean;  // Croatia
-  hasRightBand: boolean;       // France, Italy, Portugal
-  rightBandColor: string;      // Color for right band
-  rightBandTextColor: string;  // Text color for right band
-} {
-  const defaultFeatures = {
-    hasRedStripes: false,
-    hasRedBlueStripes: false,
-    hasRightBand: false,
-    rightBandColor: '#003399',
-    rightBandTextColor: '#FFFFFF',
-  };
-  
-  switch (country) {
-    case 'A': // Austria - has red stripes top and bottom
-      return { ...defaultFeatures, hasRedStripes: true };
-    case 'F': // France - has right blue band with region code
-      return { 
-        ...defaultFeatures, 
-        hasRightBand: true, 
-        rightBandColor: '#003399',
-        rightBandTextColor: '#FFFFFF',
-      };
-    case 'HR': // Croatia - has red and blue stripes top and bottom
-      return { ...defaultFeatures, hasRedBlueStripes: true };
-    case 'I': // Italy - has right blue band with region code
-      return { 
-        ...defaultFeatures, 
-        hasRightBand: true, 
-        rightBandColor: '#003399',
-        rightBandTextColor: '#FFFFFF',
-      };
-    default:
-      return defaultFeatures;
-  }
-}
+/** National coat-of-arms components rendered between city code and plate text. */
+type ArmsComponent = React.ComponentType<{ scale?: number; isHovering?: boolean; tilt?: { rotateX: number; rotateY: number } }>;
+const NATIONAL_ARMS: Partial<Record<Country, ArmsComponent>> = {
+  HR: CroatianCoatOfArms,
+  H: HungarianCoatOfArms,
+  SK: SlovakCoatOfArms,
+  FL: LiechtensteinCoatOfArms,
+};
 
 const LicensePlate = forwardRef<HTMLDivElement, LicensePlateProps>(
   ({ config, scale = 1 }, ref) => {
@@ -307,7 +247,14 @@ const LicensePlate = forwardRef<HTMLDivElement, LicensePlateProps>(
         };
     
     const whiteBorderWidth = (styles.is3D || styles.isAcrylic || country === 'FL') ? 0 : 1.5 * scale;
-    
+
+    // Raised plate glyphs share the same 3D transform; `extra` overrides per use.
+    const plateSpan = (content: React.ReactNode, extra?: React.CSSProperties) => (
+      <span style={{ ...textStyle, transform: 'translateZ(15px)', transformStyle: 'preserve-3d', ...extra }}>
+        {content}
+      </span>
+    );
+
     const formatDanishPlateText = (text: string, applySpacing: boolean = true) => {
       const clean = (text || '').toUpperCase().replace(/Q/g, '').replace(/[^A-Z0-9]/g, '').slice(0, 7);
       const letters = clean.slice(0, 2);
@@ -382,90 +329,12 @@ const LicensePlate = forwardRef<HTMLDivElement, LicensePlateProps>(
           >
           {/* Austrian red stripes - double stripes top and bottom, full width */}
           {countryFeatures.hasRedStripes && (
-            <>
-              {/* Top stripes - spacing equals stripe height */}
-              <div style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                height: `${redStripeHeight}px`,
-                backgroundColor: '#C8102E',
-                zIndex: 0,
-              }} />
-              <div style={{
-                position: 'absolute',
-                top: `${redStripeHeight * 2}px`,
-                left: 0,
-                right: 0,
-                height: `${redStripeHeight}px`,
-                backgroundColor: '#C8102E',
-                zIndex: 0,
-              }} />
-              {/* Bottom stripes - spacing equals stripe height */}
-              <div style={{
-                position: 'absolute',
-                bottom: `${redStripeHeight * 2}px`,
-                left: 0,
-                right: 0,
-                height: `${redStripeHeight}px`,
-                backgroundColor: '#C8102E',
-                zIndex: 0,
-              }} />
-              <div style={{
-                position: 'absolute',
-                bottom: 0,
-                left: 0,
-                right: 0,
-                height: `${redStripeHeight}px`,
-                backgroundColor: '#C8102E',
-                zIndex: 0,
-              }} />
-            </>
+            <PlateStripes colors={['#C8102E', '#C8102E', '#C8102E', '#C8102E']} stripeHeight={redStripeHeight} />
           )}
 
-          {/* Croatian red blue stripes - double stripes top and bottom, full width */}
+          {/* Croatian red/blue stripes - double stripes top and bottom, full width */}
           {countryFeatures.hasRedBlueStripes && (
-            <>
-              {/* Top stripes - spacing equals stripe height */}
-              <div style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                height: `${redStripeHeight}px`,
-                backgroundColor: '#FF0000',
-                zIndex: 0,
-              }} />
-              <div style={{
-                position: 'absolute',
-                top: `${redStripeHeight * 2}px`,
-                left: 0,
-                right: 0,
-                height: `${redStripeHeight}px`,
-                backgroundColor: '#171796',
-                zIndex: 0,
-              }} />
-              {/* Bottom stripes - spacing equals stripe height */}
-              <div style={{
-                position: 'absolute',
-                bottom: `${redStripeHeight * 2}px`,
-                left: 0,
-                right: 0,
-                height: `${redStripeHeight}px`,
-                backgroundColor: '#FF0000',
-                zIndex: 0,
-              }} />
-              <div style={{
-                position: 'absolute',
-                bottom: 0,
-                left: 0,
-                right: 0,
-                height: `${redStripeHeight}px`,
-                backgroundColor: '#171796',
-                zIndex: 0,
-              }} />
-            </>
+            <PlateStripes colors={['#FF0000', '#171796', '#FF0000', '#171796']} stripeHeight={redStripeHeight} />
           )}
 
           {/* Denmark shimmer overlay */}
@@ -682,83 +551,31 @@ const LicensePlate = forwardRef<HTMLDivElement, LicensePlateProps>(
               ) : country === 'A' ? (
                 /* Austrian format with Bundesland plakette */
                 <>
-                  {/* City code */}
-                  <span style={{ ...textStyle, transform: 'translateZ(15px)', transformStyle: 'preserve-3d' }}>{cityCode}</span>
-                  
-                  {/* Austrian Bundesland Plakette - plain emblem */}
-                  {showStatePlakette && country === 'A' && (
+                  {plateSpan(cityCode)}
+                  {showStatePlakette && (
                     <div style={{ transformStyle: 'preserve-3d' }}>
                       <AustrianStatePlakette state={state as AustrianState} scale={scale * 1.3} isHovering={isHovering} tilt={tilt} />
                     </div>
                   )}
-                  
-                  {/* Free text for Austria */}
-                  <span style={{ ...textStyle, transform: 'translateZ(15px)', transformStyle: 'preserve-3d' }}>{plateText || ''}</span>
+                  {plateSpan(plateText || '')}
                 </>
-                ) : country === 'HR' ? (
-                  /* Croatian format with national coat of arms */
-                  <>
-                    {/* City code */}
-                    <span style={{ ...textStyle, transform: 'translateZ(15px)', transformStyle: 'preserve-3d' }}>{cityCode}</span>
-                    
-                    {/* Croatian national coat of arms */}
-                    {showStatePlakette && (
-                      <div style={{ transformStyle: 'preserve-3d' }}>
-                        <CroatianCoatOfArms scale={scale * 1.3} isHovering={isHovering} tilt={tilt} />
-                      </div>
-                    )}
-                    
-                    {/* Free text for Croatia */}
-                    <span style={{ ...textStyle, transform: 'translateZ(15px)', transformStyle: 'preserve-3d' }}>{plateText || ''}</span>
-                  </>
-              ) : country === 'H' ? (
-                /* Hungarian format with national coat of arms */
-                <>
-                  {/* City code */}
-                  <span style={{ ...textStyle, transform: 'translateZ(15px)', transformStyle: 'preserve-3d' }}>{cityCode}</span>
-                  
-                  {/* Hungarian national coat of arms */}
-                  {showStatePlakette && (
-                    <div style={{ transformStyle: 'preserve-3d' }}>
-                      <HungarianCoatOfArms scale={scale * 1.3} isHovering={isHovering} tilt={tilt} />
-                    </div>
-                  )}
-                  
-                  {/* Free text for Hungary */}
-                  <span style={{ ...textStyle, transform: 'translateZ(15px)', transformStyle: 'preserve-3d' }}>{plateText || ''}</span>
-                </>
-              ) : country === 'SK' ? (
-                /* Slovak format with national coat of arms */
-                <>
-                  {/* District code */}
-                  <span style={{ ...textStyle, transform: 'translateZ(15px)', transformStyle: 'preserve-3d' }}>{cityCode}</span>
-                  
-                  {/* Slovak national coat of arms */}
-                  {showStatePlakette && (
-                    <div style={{ transformStyle: 'preserve-3d' }}>
-                      <SlovakCoatOfArms scale={scale * 1.3} isHovering={isHovering} tilt={tilt} />
-                    </div>
-                  )}
-                  
-                  {/* Free text for Slovakia */}
-                  <span style={{ ...textStyle, transform: 'translateZ(15px)', transformStyle: 'preserve-3d' }}>{plateText || ''}</span>
-                </>
-              ) : country === 'FL' ? (
-                /* Liechtenstein format with national coat of arms */
-                <>
-                  {/* FL country code */}
-                  <span style={{ ...textStyle, transform: 'translateZ(15px)', transformStyle: 'preserve-3d' }}>FL</span>
-                  
-                  {/* Liechtenstein coat of arms */}
-                  {showStatePlakette && (
-                    <div style={{ transformStyle: 'preserve-3d' }}>
-                      <LiechtensteinCoatOfArms scale={scale * 1.3} isHovering={isHovering} tilt={tilt} />
-                    </div>
-                  )}
-                  
-                  {/* Plate number */}
-                  <span style={{ ...textStyle, transform: 'translateZ(15px)', transformStyle: 'preserve-3d' }}>{plateText || ''}</span>
-                </>
+              ) : NATIONAL_ARMS[country] ? (
+                /* Croatia / Hungary / Slovakia / Liechtenstein: prefix + national arms + text */
+                (() => {
+                  const Arms = NATIONAL_ARMS[country]!;
+                  const prefix = country === 'FL' ? 'FL' : cityCode;
+                  return (
+                    <>
+                      {plateSpan(prefix)}
+                      {showStatePlakette && (
+                        <div style={{ transformStyle: 'preserve-3d' }}>
+                          <Arms scale={scale * 1.3} isHovering={isHovering} tilt={tilt} />
+                        </div>
+                      )}
+                      {plateSpan(plateText || '')}
+                    </>
+                  );
+                })()
               ) : country === 'CH' ? (
                 /* Swiss format with Swiss coat of arms and canton plakette */
                 <>
@@ -768,12 +585,10 @@ const LicensePlate = forwardRef<HTMLDivElement, LicensePlateProps>(
                       <SwissCoatOfArms scale={scale * 1.15} isHovering={isHovering} tilt={tilt} />
                     </div>
                   )}
-                  
                   {/* Canton code + dot + Number */}
-                  <span style={{ ...textStyle, transform: 'translateZ(15px)', transformStyle: 'preserve-3d' }}>{cityCode}</span>
-                  <span style={{ ...textStyle, transform: 'translateZ(15px)', transformStyle: 'preserve-3d', fontSize: `${fontSize * 0.6}px`, margin: `0 ${2 * scale}px`, alignSelf: 'center' }}>•</span>
-                  <span style={{ ...textStyle, transform: 'translateZ(15px)', transformStyle: 'preserve-3d' }}>{numbers}</span>
-                  
+                  {plateSpan(cityCode)}
+                  {plateSpan('•', { fontSize: `${fontSize * 0.6}px`, margin: `0 ${2 * scale}px`, alignSelf: 'center' })}
+                  {plateSpan(numbers)}
                   {/* Canton coat of arms (right side) */}
                   {showStatePlakette && state && (
                     <div style={{ transformStyle: 'preserve-3d' }}>
@@ -782,17 +597,14 @@ const LicensePlate = forwardRef<HTMLDivElement, LicensePlateProps>(
                   )}
                 </>
               ) : (
-                <span style={{
-                  ...textStyle,
-                  transform: `translateZ(15px)${country === 'N' ? ' translateY(12px)' : ''}`,
-                  transformStyle: 'preserve-3d'
-                }}>
-                  {country === 'S' ? (
-                    plateType === 'normal' ? `${plateText.slice(0, 3)}\u2009${plateText.slice(3, 6)}` : plateText
-                  ) : country === 'DK' ? (
-                    formatDanishPlateText(plateText, plateType === 'normal')
-                  ) : (plateText || '')}
-                </span>
+                plateSpan(
+                  country === 'S'
+                    ? (plateType === 'normal' ? `${plateText.slice(0, 3)}\u2009${plateText.slice(3, 6)}` : plateText)
+                    : country === 'DK'
+                      ? formatDanishPlateText(plateText, plateType === 'normal')
+                      : (plateText || ''),
+                  { transform: `translateZ(15px)${country === 'N' ? ' translateY(12px)' : ''}` },
+                )
               )}
             </div>
           </div>
@@ -861,45 +673,3 @@ const LicensePlate = forwardRef<HTMLDivElement, LicensePlateProps>(
 LicensePlate.displayName = 'LicensePlate';
 
 export default LicensePlate;
-
-// Base plate size in millimeters (approximate pixels at scale 1)
-function getBasePlateSize(config: GermanPlateConfig): { width: number; height: number } {
-  if (config.country === 'DK') {
-    return config.danishPlateType === 'type3'
-      ? { width: 240, height: 165 }  // Type 3/5 square/tall
-      : { width: 504, height: 120 }; // Type 1 standard Danish size
-  }
-  return { width: 520, height: 120 };
-}
-
-// Calculate minimum width for compact mode
-function calculateCompactWidth(config: GermanPlateConfig): number {
-  if (config.country === 'DK') {
-    // Danish plates have fixed physical dimensions - respect the selected type width
-    return getBasePlateSize(config).width;
-  }
-  const euBandWidth = 45;
-  const padding = 24; // 12px on each side
-  const charWidth = 42;
-  const plaketteWidth = 45;
-  const seasonalWidth = 37; // Width for seasonal plate numbers
-  const gap = 10;
-  
-  let width = euBandWidth + padding;
-  width += config.cityCode.length * charWidth;
-  
-  if (config.showStatePlakette || config.showHUPlakette) {
-    width += plaketteWidth + gap;
-  }
-  
-  const suffixLength = config.suffix ? 1 : 0;
-  const spaceWidth = 18;
-  width += (config.letters.length + config.numbers.length + suffixLength) * charWidth + spaceWidth + gap;
-  
-  // Add space for seasonal plate if present
-  if (config.seasonalPlate) {
-    width += seasonalWidth;
-  }
-  
-  return Math.max(width, 340);
-}
