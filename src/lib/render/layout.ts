@@ -1,4 +1,4 @@
-import { COUNTRIES, type Mark, type PlateItem } from '../plate/countries';
+import { COUNTRIES, getPlateFont, type Mark, type PlateItem, type PlateFont } from '../plate/countries';
 import type { PlateConfig } from '../plate/types';
 import type { PlacedText } from './plateText';
 import { inset, type Rect } from './shapes';
@@ -53,8 +53,9 @@ export function layoutPlate(ctx: Context, config: PlateConfig): PlateLayout {
   const size = spec.size(config);
   const rows = spec.rows(config);
   const capHeight = spec.capHeight(config);
-  const fontSize = plateFontSize(spec.font, capHeight);
-  const measured = rows.map((row) => row.map((item) => measureItem(ctx, item, config, fontSize)));
+  const font = getPlateFont(config);
+  const fontSize = plateFontSize(font, capHeight);
+  const measured = rows.map((row) => row.map((item) => measureItem(ctx, item, font, fontSize)));
 
   const isRaised = config.style !== 'normal';
   const border = spec.borderWidth ?? DEFAULT_BORDER;
@@ -123,7 +124,7 @@ export function layoutPlate(ctx: Context, config: PlateConfig): PlateLayout {
         case 'text':
           layout.texts.push({
             run: run!,
-            font: plateFontString(spec.font, fontSize),
+            font: plateFontString(font, fontSize),
             x,
             baseline: centerY + capHeight / 2,
             squeeze,
@@ -157,10 +158,10 @@ interface MeasuredItem {
   run?: PlacedText['run'];
 }
 
-function measureItem(ctx: Context, item: PlateItem, config: PlateConfig, fontSize: number): MeasuredItem {
+function measureItem(ctx: Context, item: PlateItem, font: PlateFont, fontSize: number): MeasuredItem {
   switch (item.kind) {
     case 'text': {
-      const run = layoutText(ctx, item.value, COUNTRIES[config.country].font, fontSize);
+      const run = layoutText(ctx, item.value, font, fontSize);
       return { item, run, width: run.width };
     }
     case 'dot':

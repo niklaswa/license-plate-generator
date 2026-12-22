@@ -1,6 +1,6 @@
 import { getIrishCounty } from './irishCounties';
 import { getRegion } from './regions';
-import type { CountryCode, PlateConfig } from './types';
+import type { CountryCode, FontChoice, PlateConfig } from './types';
 
 /**
  * Everything that makes a country's plate different lives in this file. To add
@@ -8,6 +8,19 @@ import type { CountryCode, PlateConfig } from './types';
  */
 
 export type PlateFont = 'EuroPlate' | 'Alte DIN 1451' | 'Tratex' | 'UKNumberPlate' | 'MyriadPro';
+
+/** The typefaces to choose from instead of the country's own one. */
+export const FONTS: Record<Exclude<FontChoice, 'auto'>, { font: PlateFont; name: string }> = {
+  'euro-plate': { font: 'EuroPlate', name: 'FE-Schrift' },
+  'din-1451': { font: 'Alte DIN 1451', name: 'DIN 1451' },
+  tratex: { font: 'Tratex', name: 'Tratex' },
+  'charles-wright': { font: 'UKNumberPlate', name: 'Charles Wright' },
+  'myriad-condensed': { font: 'MyriadPro', name: 'Myriad Condensed' },
+};
+
+export function getPlateFont({ country, font }: PlateConfig): PlateFont {
+  return font === 'auto' ? COUNTRIES[country].font : FONTS[font].font;
+}
 
 export type TextKey = 'code' | 'letters' | 'numbers' | 'text' | 'rightBand' | 'bandYear';
 

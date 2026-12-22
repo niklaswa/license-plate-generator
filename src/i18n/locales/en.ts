@@ -14,6 +14,8 @@ export const en = {
   city: 'City',
   plateWidth: 'Width',
   plateStyle: 'Style',
+  font: 'Font',
+  fontAuto: 'Automatic',
   plateType: 'Plate Type',
   inspectionYear: 'Inspection Year',
   inspectionMonth: 'Inspection Month',

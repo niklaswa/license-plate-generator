@@ -16,6 +16,8 @@ export const de: Translations = {
   city: 'Stadt',
   plateWidth: 'Breite',
   plateStyle: 'Stil',
+  font: 'Schriftart',
+  fontAuto: 'Automatisch',
   plateType: 'Kennzeichentyp',
   inspectionYear: 'HU Jahr',
   inspectionMonth: 'HU Monat',

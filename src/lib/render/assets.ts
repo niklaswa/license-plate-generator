@@ -1,4 +1,4 @@
-import { COUNTRIES } from '../plate/countries';
+import { COUNTRIES, getPlateFont } from '../plate/countries';
 import type { PlateConfig } from '../plate/types';
 import { loadFont, loadSvg } from './files';
 import { plateFontString } from './text';
@@ -26,7 +26,7 @@ export async function loadPlateAssets(config: PlateConfig): Promise<PlateImages>
 
   const [entries] = await Promise.all([
     Promise.all(paths.map(async (path) => [path, await loadImage(path)] as const)),
-    loadFont(plateFontString(spec.font, 100)),
+    loadFont(plateFontString(getPlateFont(config), 100)),
     config.country === 'D' ? loadFont(`bold 72px ${INSPECTION_FONT}`) : null,
   ]);
   return new Map(entries);

@@ -13,6 +13,10 @@ export type PlateStyle = (typeof PLATE_STYLES)[number];
 export const PLATE_EFFECTS = ['scratches', 'dirt', 'bugs', 'droppings', 'rain', 'snow', 'leaf'] as const;
 export type PlateEffect = (typeof PLATE_EFFECTS)[number];
 
+/** auto = the typeface of the country's real plates */
+export const FONT_CHOICES = ['auto', 'euro-plate', 'din-1451', 'tratex', 'charles-wright', 'myriad-condensed'] as const;
+export type FontChoice = (typeof FONT_CHOICES)[number];
+
 export const PLATE_WIDTHS = ['standard', 'compact'] as const;
 export type PlateWidth = (typeof PLATE_WIDTHS)[number];
 
@@ -61,6 +65,7 @@ export interface PlateConfig {
   danishClassic: boolean;
   danishSize: DanishSize;
 
+  font: FontChoice;
   width: PlateWidth;
   style: PlateStyle;
   effects: PlateEffect[];

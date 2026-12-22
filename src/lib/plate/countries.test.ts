@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { COUNTRIES, getPlateText, sanitizeText } from './countries';
+import { COUNTRIES, getPlateFont, getPlateText, sanitizeText } from './countries';
 import { createConfig } from './config';
 import { getIrishCounty } from './irishCounties';
 
@@ -20,4 +20,9 @@ it('finds the Irish county', () => {
   expect(getIrishCounty('261-D-12345')).toBe('Baile Átha Cliath');
   expect(getIrishCounty('261-WX-1')).toBe('Loch Garman');
   expect(getIrishCounty('HELLO')).toBeNull();
+});
+
+it("uses the country's font unless another one is chosen", () => {
+  expect(getPlateFont(createConfig('S'))).toBe('Tratex');
+  expect(getPlateFont({ ...createConfig('S'), font: 'din-1451' })).toBe('Alte DIN 1451');
 });

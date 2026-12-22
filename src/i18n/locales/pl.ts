@@ -16,6 +16,8 @@ export const pl: Translations = {
   city: 'Miasto',
   plateWidth: 'Szerokość',
   plateStyle: 'Styl',
+  font: 'Czcionka',
+  fontAuto: 'Automatyczna',
   plateType: 'Typ tablicy',
   inspectionYear: 'Rok przeglądu',
   inspectionMonth: 'Miesiąc przeglądu',

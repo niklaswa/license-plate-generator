@@ -45,7 +45,7 @@ A Next.js application for generating European license plates as PNG images – o
 - **Extra Effects**: Scratches, dirt, dead bugs, bird droppings, raindrops, snow and an autumn leaf, combinable with every style
 - **Plate Types**: Normal or Personalized (Swedish plates only)
 - **Custom Colors**: Configurable font and background colors
-- **EuroPlate Font**: Authentic appearance with FE-Schrift typeface
+- **Fonts**: The typeface of the country's real plates, or any other one: FE-Schrift, DIN 1451, Tratex, Charles Wright or Myriad Condensed
 
 ### 📥 Export
 - **PNG Export**: Optimized at 420×100-200px for Tesla's license plate display

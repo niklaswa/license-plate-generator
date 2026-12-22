@@ -16,6 +16,8 @@ export const hr: Translations = {
   city: 'Grad',
   plateWidth: 'Širina',
   plateStyle: 'Stil',
+  font: 'Font',
+  fontAuto: 'Automatski',
   plateType: 'Tip registarske pločice',
   inspectionYear: 'TP Godina',
   inspectionMonth: 'TP Mjesec',

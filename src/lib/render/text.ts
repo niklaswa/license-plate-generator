@@ -26,7 +26,7 @@ const LABEL_CAP_HEIGHT = 0.716;
 const SPACE_WIDTHS: Record<string, number> = { [THIN_SPACE]: 0.2, [HAIR_SPACE]: 0.1 };
 
 export interface TextRun {
-  glyphs: { char: string; x: number }[];
+  glyphs: { char: string; x: number; scaleY: number }[];
   width: number;
 }
 
@@ -34,8 +34,9 @@ export function plateFontSize(font: PlateFont, capHeight: number): number {
   return capHeight / PLATE_FONTS[font].capHeight;
 }
 
+/** Some of the fonts have no umlauts, EuroPlate does. */
 export function plateFontString(font: PlateFont, size: number): string {
-  return `${size}px "${font}", sans-serif`;
+  return `${size}px "${font}", "EuroPlate", sans-serif`;
 }
 
 /**
@@ -45,6 +46,7 @@ export function plateFontString(font: PlateFont, size: number): string {
 export function layoutText(ctx: Context, value: string, font: PlateFont, size: number): TextRun {
   ctx.font = plateFontString(font, size);
   const { spacing } = PLATE_FONTS[font];
+  const capHeight = size * PLATE_FONTS[font].capHeight;
   const glyphs: TextRun['glyphs'] = [];
   let x = 0;
   for (const char of value) {
@@ -53,14 +55,22 @@ export function layoutText(ctx: Context, value: string, font: PlateFont, size: n
       x += space * size;
       continue;
     }
-    glyphs.push({ char, x });
-    x += ctx.measureText(char).width + spacing;
+    const { width, actualBoundingBoxAscent: ascent } = ctx.measureText(char);
+    // On real plates, the dots of an umlaut are within the height of the letters.
+    glyphs.push({ char, x, scaleY: ascent > capHeight * 1.1 ? capHeight / ascent : 1 });
+    x += width + spacing;
   }
   return { glyphs, width: Math.max(0, x - spacing) };
 }
 
 export function drawRun(ctx: Context, run: TextRun, dx = 0, dy = 0) {
-  for (const { char, x } of run.glyphs) ctx.fillText(char, x + dx, dy);
+  for (const { char, x, scaleY } of run.glyphs) {
+    ctx.save();
+    ctx.translate(x + dx, dy);
+    ctx.scale(1, scaleY);
+    ctx.fillText(char, 0, 0);
+    ctx.restore();
+  }
 }
 
 interface LabelOptions {

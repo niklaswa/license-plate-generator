@@ -16,6 +16,8 @@ export const fr: Translations = {
   city: 'Ville',
   plateWidth: 'Largeur',
   plateStyle: 'Style',
+  font: 'Police',
+  fontAuto: 'Automatique',
   plateType: 'Type de plaque',
   inspectionYear: 'Année contrôle',
   inspectionMonth: 'Mois contrôle',
