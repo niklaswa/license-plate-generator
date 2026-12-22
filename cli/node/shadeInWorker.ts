@@ -3,6 +3,6 @@ import { shade } from '../../src/lib/render/shade';
 
 /** Nothing to keep responsive here. Batches run in several threads anyway, see batch.ts. */
 export const shadeInWorker: typeof browser.shadeInWorker = async (job) => {
-  shade(job);
-  return job.surface.pixels as Uint8ClampedArray<ArrayBuffer>;
+  const clean = shade(job);
+  return { pixels: job.surface.pixels as Uint8ClampedArray<ArrayBuffer>, clean };
 };
