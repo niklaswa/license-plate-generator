@@ -16,6 +16,7 @@
 # next.js
 /.next/
 /out/
+/out-cli/
 
 # production
 /build
