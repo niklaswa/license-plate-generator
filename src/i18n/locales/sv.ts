@@ -1,7 +1,9 @@
 import type { Translations } from './en';
 
 export const sv: Translations = {
-  pageTitle: 'Registreringsskylt Generator',
+  pageTitle: 'Registreringsskylt-generator för Tesla',
+  metaTitle: 'Registreringsskylt-generator för Tesla – egen skylt som PNG',
+  metaDescription: 'Skapa en egen registreringsskylt till skärmen i din Tesla: gratis, för 31 länder, med vapen och 3D-stilar. Ladda ner som PNG och för över till bilen via USB.',
   intro: 'Skapa en registreringsskylt och ladda ner den som PNG till skärmen i din Tesla.',
   preview: 'Förhandsgranskning',
   country: 'Land',
@@ -79,4 +81,14 @@ export const sv: Translations = {
     'Den rekommenderade upplösningen för varje bild är 420 x 100 pixlar. Den maximala upplösningen är 420 x 200 pixlar.',
     'Sätt i den förberedda USB-enheten i fordonets USB-port och navigera till Bakgrund → Bild. Om filerna på USB-enheten uppfyller kraven kommer de anpassade bilderna att vara tillgängliga för val i menyn.',
   ],
+  guideNote: 'I bilen hittar du bilden under Toybox → Paint Shop. Texten finns redan i bilden, så lämna skyltens textfält tomt.',
+  aboutTitle: 'Din egen skylt på skärmen i din Tesla',
+  about: [
+    'I Paint Shop kan en Tesla visa din egen registreringsskylt på bilen på skärmen. Generatorn ritar skylten så som den ser ut på den riktiga bilen och sparar den som PNG i rätt storlek. Det är gratis, kräver inget konto och bilden skapas direkt i webbläsaren.',
+    'Svenska skyltar finns både som vanliga och personliga skyltar. Tyska skyltar har vapnen för alla 16 delstater och besiktningsmärket, österrikiska vapnen för alla nio delstater och schweiziska vapnen för alla 26 kantoner. Du kan också välja bokstäver i 3D, kolfiber eller akryl, egna färger och effekter som smuts, repor eller snö.',
+    'Med ”Kopiera länk” kan du dela din skylt eller fortsätta redigera den senare. Projektet har öppen källkod och är inte knutet till Tesla.',
+  ],
+  countriesTitle: 'Registreringsskyltar från 31 länder',
+  countriesIntro: 'Alla EU-länder samt Liechtenstein, Norge, Schweiz och Storbritannien, vart och ett med sina egna färger och proportioner.',
+  close: 'Stäng',
 };

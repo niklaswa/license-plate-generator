@@ -2,8 +2,9 @@ import { Segmented, Select, TextInput } from '@/components/ui/fields';
 import type { UpdatePlate } from '@/hooks/usePlateConfig';
 import type { Language, Translations } from '@/i18n';
 import { COUNTRIES, isMilitary, sanitizeText } from '@/lib/plate/countries';
+import { getCountryNames } from '@/lib/plate/countryNames';
 import { REGIONS } from '@/lib/plate/regions';
-import { COUNTRY_CODES, SUFFIXES, type CountryCode, type PlateConfig } from '@/lib/plate/types';
+import { SUFFIXES, type CountryCode, type PlateConfig } from '@/lib/plate/types';
 import { Section } from './Section';
 
 interface Props {
@@ -76,11 +77,7 @@ export function PlateSection({ config, update, selectCountry, reset, t, language
 
 /** Flag and name in the visitor's language, sorted by name. */
 function countryOptions(language: Language): { value: CountryCode; label: string }[] {
-  const names = new Intl.DisplayNames([language], { type: 'region' });
-  return COUNTRY_CODES
-    .map((value) => ({ value, iso: COUNTRIES[value].iso, name: names.of(COUNTRIES[value].iso)! }))
-    .sort((a, b) => a.name.localeCompare(b.name, language))
-    .map(({ value, iso, name }) => ({ value, label: `${flagEmoji(iso)} ${name}` }));
+  return getCountryNames(language).map(({ code, iso, name }) => ({ value: code, label: `${flagEmoji(iso)} ${name}` }));
 }
 
 const flagEmoji = (iso: string) =>

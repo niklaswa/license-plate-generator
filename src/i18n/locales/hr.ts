@@ -1,7 +1,9 @@
 import type { Translations } from './en';
 
 export const hr: Translations = {
-  pageTitle: 'Generator registarskih pločica',
+  pageTitle: 'Generator registarskih tablica za Teslu',
+  metaTitle: 'Generator registarskih tablica za Teslu – tablica kao PNG',
+  metaDescription: 'Izradite vlastitu registarsku tablicu za zaslon Tesle: besplatno, za 31 državu, s grbovima i 3D stilovima. Preuzmite PNG i učitajte ga u auto putem USB-a.',
   intro: 'Izradite tablicu i preuzmite je kao PNG za zaslon u svojoj Tesli.',
   preview: 'Pregled',
   country: 'Država',
@@ -79,4 +81,14 @@ export const hr: Translations = {
     'Preporučena rezolucija za svaku sliku je 420 x 100 piksela. Maksimalna rezolucija je 420 x 200 piksela.',
     'Umetnite pripremljeni USB u priključak vozila i idite na Pozadina → Slika. Ako datoteke na USB pogonu zadovoljavaju uvjete, prilagođene slike bit će dostupne za odabir iz izbornika.',
   ],
+  guideNote: 'U autu ćete sliku pronaći pod Toybox → Paint Shop. Tekst je već dio slike, zato polje za tekst tablice ostavite prazno.',
+  aboutTitle: 'Vaša tablica na zaslonu Tesle',
+  about: [
+    'U Paint Shopu Tesla može prikazati vašu vlastitu tablicu na automobilu na zaslonu. Ovaj generator crta tablicu onako kako izgleda na pravom automobilu i sprema je kao PNG u odgovarajućoj veličini. Besplatan je, bez registracije, a slika nastaje izravno u pregledniku.',
+    'Hrvatske tablice imaju državni grb. Njemačke su dostupne s grbovima svih 16 saveznih zemalja i naljepnicom tehničkog pregleda, austrijske s grbovima svih devet saveznih zemalja, a švicarske s grbovima svih 26 kantona. Možete odabrati i 3D, karbonska ili akrilna slova, vlastite boje te efekte poput prljavštine, ogrebotina ili snijega.',
+    'Uz „Kopiraj poveznicu” možete podijeliti tablicu ili je kasnije nastaviti uređivati. Projekt je otvorenog koda i nije povezan s Teslom.',
+  ],
+  countriesTitle: 'Registarske tablice iz 31 države',
+  countriesIntro: 'Sve države EU-a te Lihtenštajn, Norveška, Švicarska i Ujedinjena Kraljevina, svaka u svojim bojama i omjerima.',
+  close: 'Zatvori',
 };

@@ -1,7 +1,9 @@
 import type { Translations } from './en';
 
 export const cs: Translations = {
-  pageTitle: 'Generátor SPZ',
+  pageTitle: 'Generátor SPZ pro Teslu',
+  metaTitle: 'Generátor SPZ pro Teslu – vlastní značka jako PNG',
+  metaDescription: 'Vytvořte si vlastní registrační značku pro displej Tesly: zdarma, pro 31 zemí, se znaky a 3D styly. Stáhněte si PNG a nahrajte ho do auta přes USB.',
   intro: 'Navrhněte si značku a stáhněte ji jako PNG pro displej ve své Tesle.',
   preview: 'Náhled',
   country: 'Země',
@@ -79,4 +81,14 @@ export const cs: Translations = {
     'Doporučené rozlišení pro každý obrázek je 420 x 100 pixelů. Maximální rozlišení je 420 x 200 pixelů.',
     'Vložte připravený USB disk do USB portu vozidla a přejděte na Pozadí → Obrázek. Pokud soubory na USB disku splňují požadavky, vlastní obrázky budou k dispozici pro výběr v nabídce.',
   ],
+  guideNote: 'V autě najdete obrázek v nabídce Toybox → Paint Shop. Text už je součástí obrázku, proto nechte textové pole značky prázdné.',
+  aboutTitle: 'Vaše SPZ na displeji Tesly',
+  about: [
+    'V Paint Shopu může Tesla zobrazit vaši vlastní registrační značku na autě na displeji. Tento generátor nakreslí značku tak, jak vypadá na skutečném autě, a uloží ji jako PNG ve správné velikosti. Je zdarma, bez registrace a obrázek vzniká přímo v prohlížeči.',
+    'Kromě českých značek jsou tu německé se znaky všech 16 spolkových zemí a nálepkou technické kontroly, rakouské se znaky všech devíti spolkových zemí a švýcarské se znaky všech 26 kantonů. Můžete si také vybrat 3D, karbonová nebo akrylová písmena, vlastní barvy a efekty, jako je špína, škrábance nebo sníh.',
+    'Pomocí „Kopírovat odkaz“ můžete značku sdílet nebo ji upravit později. Projekt je open source a není spojen se společností Tesla.',
+  ],
+  countriesTitle: 'Registrační značky z 31 zemí',
+  countriesIntro: 'Všechny země EU a také Lichtenštejnsko, Norsko, Spojené království a Švýcarsko, každá ve svých barvách a proporcích.',
+  close: 'Zavřít',
 };

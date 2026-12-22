@@ -1,7 +1,9 @@
 import type { Translations } from './en';
 
 export const es: Translations = {
-  pageTitle: 'Generador de Matrículas',
+  pageTitle: 'Generador de matrículas para Tesla',
+  metaTitle: 'Generador de matrículas para Tesla – tu matrícula en PNG',
+  metaDescription: 'Crea tu matrícula para la pantalla de tu Tesla: gratis, para 31 países, con escudos y estilos 3D. Descarga el PNG y cárgalo en el coche por USB.',
   intro: 'Diseña una matrícula y descárgala como PNG para la pantalla de tu Tesla.',
   preview: 'Vista previa',
   country: 'País',
@@ -79,4 +81,14 @@ export const es: Translations = {
     'La resolución recomendada para cada imagen es de 420 x 100 píxeles. La resolución máxima es de 420 x 200 píxeles.',
     'Inserte la unidad USB preparada en el puerto USB del vehículo y navegue a Fondo → Imagen. Si los archivos en la unidad USB cumplen los requisitos, las imágenes personalizadas estarán disponibles para selección en el menú.',
   ],
+  guideNote: 'En el coche, la imagen aparece en Toybox → Paint Shop. El texto ya forma parte de la imagen, así que deja vacío el campo de texto de la matrícula.',
+  aboutTitle: 'Tu matrícula en la pantalla del Tesla',
+  about: [
+    'En el Paint Shop, un Tesla puede mostrar tu propia matrícula en el coche que aparece en la pantalla. Este generador dibuja tu matrícula tal como se ve en el coche real y la guarda como PNG en el tamaño adecuado. Es gratis, no requiere registro y la imagen se crea directamente en tu navegador.',
+    'Además de las matrículas españolas, hay matrículas alemanas con los escudos de los 16 estados federados y la pegatina de la inspección, austriacas con los de los nueve estados y suizas con los de los 26 cantones. También puedes elegir letras 3D, de carbono o acrílicas, tus propios colores y efectos como suciedad, arañazos o nieve.',
+    'Con «Copiar enlace» puedes compartir tu matrícula o seguir editándola más tarde. El proyecto es de código abierto y no está afiliado a Tesla.',
+  ],
+  countriesTitle: 'Matrículas de 31 países',
+  countriesIntro: 'Todos los países de la UE, además de Liechtenstein, Noruega, el Reino Unido y Suiza, cada uno con sus colores y proporciones.',
+  close: 'Cerrar',
 };

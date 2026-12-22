@@ -1,7 +1,9 @@
 import type { Translations } from './en';
 
 export const pl: Translations = {
-  pageTitle: 'Generator Tablic',
+  pageTitle: 'Generator tablic rejestracyjnych do Tesli',
+  metaTitle: 'Generator tablic rejestracyjnych do Tesli – plik PNG',
+  metaDescription: 'Stwórz własną tablicę rejestracyjną na ekran Tesli: za darmo, dla 31 krajów, z herbami i stylami 3D. Pobierz plik PNG i wgraj go do auta przez USB.',
   intro: 'Zaprojektuj tablicę i pobierz ją jako PNG na ekran swojej Tesli.',
   preview: 'Podgląd',
   country: 'Kraj',
@@ -79,4 +81,14 @@ export const pl: Translations = {
     'Zalecana rozdzielczość każdego obrazu to 420 x 100 pikseli. Maksymalna rozdzielczość to 420 x 200 pikseli.',
     'Włóż przygotowany pendrive USB do portu USB pojazdu i przejdź do Tło → Obraz. Jeśli pliki na pendrive spełniają wymagania, niestandardowe obrazy będą dostępne do wyboru w menu.',
   ],
+  guideNote: 'W samochodzie obraz znajdziesz w Toybox → Paint Shop. Tekst jest już częścią obrazu, więc pole tekstowe tablicy zostaw puste.',
+  aboutTitle: 'Twoja tablica na ekranie Tesli',
+  about: [
+    'W Paint Shop Tesla może pokazać Twoją własną tablicę na samochodzie widocznym na ekranie. Ten generator rysuje tablicę tak, jak wygląda na prawdziwym aucie, i zapisuje ją jako PNG w odpowiednim rozmiarze. Jest darmowy, nie wymaga konta, a obraz powstaje bezpośrednio w przeglądarce.',
+    'Oprócz tablic polskich, także zielonych dla aut elektrycznych, są tablice niemieckie z herbami wszystkich 16 krajów związkowych i naklejką przeglądu, austriackie z herbami wszystkich dziewięciu krajów związkowych oraz szwajcarskie z herbami wszystkich 26 kantonów. Możesz też wybrać litery 3D, karbonowe lub akrylowe, własne kolory i efekty, takie jak brud, rysy czy śnieg.',
+    'Przycisk „Kopiuj link” pozwala udostępnić tablicę lub edytować ją później. Projekt jest open source i nie jest powiązany z firmą Tesla.',
+  ],
+  countriesTitle: 'Tablice rejestracyjne z 31 krajów',
+  countriesIntro: 'Wszystkie kraje UE oraz Liechtenstein, Norwegia, Szwajcaria i Wielka Brytania, każdy z własnymi kolorami i proporcjami.',
+  close: 'Zamknij',
 };

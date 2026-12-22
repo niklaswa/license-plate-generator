@@ -98,9 +98,11 @@ npm run lint
 - `src/lib/plate`: countries, plate settings and the URL format
 - `src/lib/render`: drawing (`renderPlate.ts`), materials (`materials.ts`) and effects (`effects/`)
 - `src/components`: the user interface
-- `src/i18n`: translations
+- `src/i18n`: translations; every language has its own page, English at `/` and the others at `/de/`, `/fr/` and so on
 
 To add a country, add its code to `types.ts` and an entry to `countries.ts`.
+
+To add a language, add it to `languages.ts`, its texts to `locales/` and `index.ts`, and a 1200×630 px preview image to `public/og`.
 
 ## License
 

@@ -1,7 +1,9 @@
 import type { Translations } from './en';
 
 export const nl: Translations = {
-  pageTitle: 'Kentekenplaat Generator',
+  pageTitle: 'Tesla kentekenplaat generator',
+  metaTitle: 'Tesla kentekenplaat generator – je eigen kenteken als PNG',
+  metaDescription: 'Maak je eigen kentekenplaat voor het scherm van je Tesla: gratis, voor 31 landen, met wapens en 3D-stijlen. Download de PNG en laad hem via USB in de auto.',
   intro: 'Ontwerp een kentekenplaat en download die als PNG voor het scherm van je Tesla.',
   preview: 'Voorbeeld',
   country: 'Land',
@@ -79,4 +81,14 @@ export const nl: Translations = {
     'De aanbevolen resolutie voor elke afbeelding is 420 x 100 pixels. De maximale resolutie is 420 x 200 pixels.',
     'Steek de voorbereide USB-stick in de USB-poort van het voertuig en navigeer naar Achtergrond → Afbeelding. Als de bestanden op de USB-stick aan de vereisten voldoen, zijn de aangepaste afbeeldingen beschikbaar voor selectie in het menu.',
   ],
+  guideNote: 'In de auto vind je de afbeelding onder Toybox → Paint Shop. De tekst staat al in de afbeelding, dus laat het tekstveld voor het kenteken leeg.',
+  aboutTitle: 'Je eigen kenteken op het scherm van je Tesla',
+  about: [
+    'In de Paint Shop kan een Tesla je eigen kentekenplaat tonen op de auto op het scherm. Deze generator tekent je plaat zoals die er op de echte auto uitziet en slaat hem als PNG op in het juiste formaat. Het is gratis, zonder account, en de afbeelding wordt direct in je browser gemaakt.',
+    'Naast de gele Nederlandse en de Belgische platen met rode letters zijn er Duitse kentekens met de wapens van alle 16 deelstaten en de keuringssticker, Oostenrijkse met de wapens van alle negen deelstaten en Zwitserse met die van alle 26 kantons. Je kunt ook kiezen voor 3D-, carbon- of acrylletters, eigen kleuren en effecten zoals vuil, krassen of sneeuw.',
+    'Met ‘Link kopiëren’ deel je je kenteken of bewerk je het later verder. Het project is open source en niet verbonden aan Tesla.',
+  ],
+  countriesTitle: 'Kentekenplaten uit 31 landen',
+  countriesIntro: 'Alle EU-landen plus Liechtenstein, Noorwegen, het Verenigd Koninkrijk en Zwitserland, elk in de kleuren en verhoudingen van dat land.',
+  close: 'Sluiten',
 };
