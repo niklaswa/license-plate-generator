@@ -1,7 +1,9 @@
 import type { Translations } from './en';
 
 export const pt: Translations = {
-  pageTitle: 'Gerador de Matrículas',
+  pageTitle: 'Gerador de matrículas para Tesla',
+  metaTitle: 'Gerador de matrículas para Tesla – a sua matrícula em PNG',
+  metaDescription: 'Crie a sua matrícula para o ecrã do Tesla: grátis, para 31 países, com brasões e estilos 3D. Descarregue o PNG e carregue-o no carro por USB.',
   intro: 'Crie uma matrícula e descarregue-a em PNG para o ecrã do seu Tesla.',
   preview: 'Pré-visualização',
   country: 'País',
@@ -79,4 +81,14 @@ export const pt: Translations = {
     'A resolução recomendada para cada imagem é 420 x 100 pixels. A resolução máxima é 420 x 200 pixels.',
     'Insira a unidade USB preparada na porta USB do veículo e navegue até Fundo → Imagem. Se os ficheiros na unidade USB atenderem aos requisitos, as imagens personalizadas estarão disponíveis para seleção no menu.',
   ],
+  guideNote: 'No carro, a imagem aparece em Toybox → Paint Shop. O texto já faz parte da imagem, por isso deixe vazio o campo de texto da matrícula.',
+  aboutTitle: 'A sua matrícula no ecrã do Tesla',
+  about: [
+    'No Paint Shop, um Tesla pode mostrar a sua própria matrícula no carro que aparece no ecrã. Este gerador desenha a matrícula tal como é no carro real e guarda-a em PNG no tamanho certo. É grátis, sem registo, e a imagem é criada diretamente no navegador.',
+    'Além das matrículas portuguesas, há matrículas alemãs com os brasões dos 16 estados federados e o selo da inspeção, austríacas com os dos nove estados e suíças com os dos 26 cantões. Também pode escolher letras 3D, em carbono ou acrílicas, cores próprias e efeitos como sujidade, riscos ou neve.',
+    'Com «Copiar link» pode partilhar a matrícula ou continuar a editá-la mais tarde. O projeto é open source e não está associado à Tesla.',
+  ],
+  countriesTitle: 'Matrículas de 31 países',
+  countriesIntro: 'Todos os países da UE, além do Listenstaine, da Noruega, do Reino Unido e da Suíça, cada um com as suas cores e proporções.',
+  close: 'Fechar',
 };

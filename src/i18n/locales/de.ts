@@ -1,7 +1,9 @@
 import type { Translations } from './en';
 
 export const de: Translations = {
-  pageTitle: 'Kennzeichen Generator',
+  pageTitle: 'Tesla Kennzeichen Generator',
+  metaTitle: 'Tesla Kennzeichen Generator – eigenes Kennzeichen als PNG',
+  metaDescription: 'Eigenes Kennzeichen für das Tesla-Display erstellen: kostenlos, für 31 Länder, mit Plaketten, Saison, E und H. Als PNG herunterladen und per USB ins Auto.',
   intro: 'Kennzeichen gestalten und als PNG für die Anzeige im Tesla herunterladen.',
   preview: 'Vorschau',
   country: 'Land',
@@ -74,9 +76,19 @@ export const de: Translations = {
   exportHint: 'Passt in Teslas Limit von 420 × 200 px',
   language: 'Sprache',
   guideSteps: [
-    'Erstellen Sie auf dem USB-Stick einen Ordner mit dem Namen "LicensePlate".',
-    'Fügen Sie im Ordner bis zu 10 benutzerdefinierte PNG-Hintergrundbilder hinzu. Jedes Bild sollte kleiner als 0,5 MB sein. Der Dateiname muss aus weniger als 32 Zeichen mit Buchstaben und Zahlen bestehen.',
+    'Erstelle auf dem USB-Stick einen Ordner mit dem Namen "LicensePlate".',
+    'Füge im Ordner bis zu 10 benutzerdefinierte PNG-Hintergrundbilder hinzu. Jedes Bild sollte kleiner als 0,5 MB sein. Der Dateiname muss aus weniger als 32 Zeichen mit Buchstaben und Zahlen bestehen.',
     'Die empfohlene Auflösung für jedes Bild beträgt 420 x 100 Pixel. Die maximale Auflösung beträgt 420 x 200 Pixel.',
-    'Stecken Sie den vorbereiteten USB-Stick in den USB-Anschluss des Fahrzeugs und navigieren Sie zu Hintergrund → Bild. Wenn die Dateien auf dem USB-Stick die Anforderungen erfüllen, stehen die benutzerdefinierten Bilder zur Auswahl aus dem Menü zur Verfügung.',
+    'Stecke den vorbereiteten USB-Stick in den USB-Anschluss des Fahrzeugs und navigiere zu Hintergrund → Bild. Wenn die Dateien auf dem USB-Stick die Anforderungen erfüllen, stehen die benutzerdefinierten Bilder zur Auswahl aus dem Menü zur Verfügung.',
   ],
+  guideNote: 'Im Auto findest du das Bild unter Toybox → Paint Shop. Der Text steht schon im Bild, das Textfeld für das Kennzeichen bleibt deshalb leer.',
+  aboutTitle: 'Dein Kennzeichen auf dem Tesla-Display',
+  about: [
+    'Im Paint Shop kann ein Tesla dein eigenes Kennzeichen am Auto auf dem Display zeigen. Dieser Generator zeichnet es so, wie es am echten Auto aussieht, und speichert es als PNG in der passenden Größe. Das ist kostenlos und ohne Anmeldung, und das Bild entsteht direkt im Browser.',
+    'Deutsche Kennzeichen bekommen die Zulassungsplakette mit dem Wappen des Bundeslands und die HU-Plakette. Auch E-Kennzeichen, H-Kennzeichen, Saisonkennzeichen und Bundeswehr-Kennzeichen sind möglich. Für Österreich gibt es die Wappen aller neun Bundesländer, für die Schweiz die aller 26 Kantone. Dazu kommen 3D-, Carbon- und Acryl-Buchstaben, eigene Farben und Effekte wie Schmutz, Kratzer oder Schnee.',
+    'Mit „Link kopieren“ teilst du dein Kennzeichen oder bearbeitest es später weiter. Das Projekt ist Open Source und steht in keiner Verbindung zu Tesla.',
+  ],
+  countriesTitle: 'Kennzeichen aus 31 Ländern',
+  countriesIntro: 'Alle EU-Länder sowie Liechtenstein, Norwegen, die Schweiz und das Vereinigte Königreich, jeweils in den dort üblichen Farben und Maßen.',
+  close: 'Schließen',
 };

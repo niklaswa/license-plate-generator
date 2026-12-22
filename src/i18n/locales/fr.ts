@@ -1,7 +1,9 @@
 import type { Translations } from './en';
 
 export const fr: Translations = {
-  pageTitle: 'Générateur de Plaques',
+  pageTitle: 'Générateur de plaque d’immatriculation Tesla',
+  metaTitle: 'Générateur de plaque d’immatriculation Tesla en PNG',
+  metaDescription: 'Créez votre plaque d’immatriculation pour l’écran de votre Tesla : gratuit, pour 31 pays, avec blasons et styles 3D. Téléchargez le PNG et chargez-le par USB.',
   intro: 'Créez une plaque et téléchargez-la en PNG pour l’écran de votre Tesla.',
   preview: 'Aperçu',
   country: 'Pays',
@@ -79,4 +81,14 @@ export const fr: Translations = {
     'La résolution recommandée pour chaque image est de 420 x 100 pixels. La résolution maximale est de 420 x 200 pixels.',
     'Insérez la clé USB préparée dans le port USB du véhicule et accédez à Arrière-plan → Image. Si les fichiers sur la clé USB répondent aux exigences, les images personnalisées seront disponibles pour sélection dans le menu.',
   ],
+  guideNote: 'Dans la voiture, l’image se trouve sous Toybox → Paint Shop. Le texte fait déjà partie de l’image : laissez donc vide le champ de texte de la plaque.',
+  aboutTitle: 'Votre plaque sur l’écran de la Tesla',
+  about: [
+    'Dans le Paint Shop, une Tesla peut afficher votre propre plaque sur la voiture représentée à l’écran. Ce générateur dessine votre plaque telle qu’elle est sur la vraie voiture et l’enregistre en PNG à la bonne taille. C’est gratuit, sans inscription, et l’image est créée directement dans votre navigateur.',
+    'Les plaques françaises ont la bande droite avec le numéro de département. Les plaques allemandes sont proposées avec les blasons des 16 Länder et la vignette du contrôle technique, les plaques suisses avec ceux des 26 cantons. Vous pouvez aussi choisir des lettres 3D, carbone ou acryliques, vos propres couleurs et des effets comme la saleté, les rayures ou la neige.',
+    '« Copier le lien » permet de partager votre plaque ou de la modifier plus tard. Le projet est open source et n’est pas affilié à Tesla.',
+  ],
+  countriesTitle: 'Plaques d’immatriculation de 31 pays',
+  countriesIntro: 'Tous les pays de l’UE ainsi que le Liechtenstein, la Norvège, le Royaume-Uni et la Suisse, chacun avec ses couleurs et ses proportions.',
+  close: 'Fermer',
 };

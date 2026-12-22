@@ -1,7 +1,9 @@
 import type { Translations } from './en';
 
 export const it: Translations = {
-  pageTitle: 'Generatore Targhe',
+  pageTitle: 'Generatore di targhe per Tesla',
+  metaTitle: 'Generatore di targhe per Tesla – la tua targa in PNG',
+  metaDescription: 'Crea la tua targa per lo schermo della Tesla: gratis, per 31 Paesi, con stemmi e stili 3D. Scarica il PNG e caricalo in auto tramite USB.',
   intro: 'Crea una targa e scaricala come PNG per lo schermo della tua Tesla.',
   preview: 'Anteprima',
   country: 'Paese',
@@ -79,4 +81,14 @@ export const it: Translations = {
     'La risoluzione consigliata per ogni immagine è 420 x 100 pixel. La risoluzione massima è 420 x 200 pixel.',
     'Inserire l\'unità USB preparata nella porta USB del veicolo e navigare su Sfondo → Immagine. Se i file sull\'unità USB soddisfano i requisiti, le immagini personalizzate saranno disponibili per la selezione dal menu.',
   ],
+  guideNote: 'In auto trovi l’immagine in Toybox → Paint Shop. Il testo fa già parte dell’immagine, quindi lascia vuoto il campo di testo della targa.',
+  aboutTitle: 'La tua targa sullo schermo della Tesla',
+  about: [
+    'Nel Paint Shop una Tesla può mostrare la tua targa sull’auto visualizzata sullo schermo. Questo generatore disegna la targa come appare sull’auto vera e la salva come PNG nella dimensione giusta. È gratis, senza registrazione, e l’immagine viene creata direttamente nel browser.',
+    'Le targhe italiane hanno la banda destra con la sigla della provincia e l’anno. Quelle tedesche sono disponibili con gli stemmi dei 16 Länder e il bollino della revisione, quelle svizzere con gli stemmi dei 26 cantoni. Puoi anche scegliere lettere 3D, in carbonio o acriliche, colori personalizzati ed effetti come sporco, graffi o neve.',
+    'Con «Copia link» puoi condividere la targa o continuare a modificarla in seguito. Il progetto è open source e non è affiliato a Tesla.',
+  ],
+  countriesTitle: 'Targhe di 31 Paesi',
+  countriesIntro: 'Tutti i Paesi dell’UE più Liechtenstein, Norvegia, Regno Unito e Svizzera, ciascuno con i propri colori e le proprie proporzioni.',
+  close: 'Chiudi',
 };

@@ -9,28 +9,10 @@ import { nl } from './locales/nl';
 import { pl } from './locales/pl';
 import { pt } from './locales/pt';
 import { sv } from './locales/sv';
+import type { Language } from './languages';
 
-export type { Translations };
+export type { Language, Translations };
 
-const TRANSLATIONS = { de, en, fr, es, it, nl, pl, pt, sv, cs, hr };
-export type Language = keyof typeof TRANSLATIONS;
-
-export const LANGUAGES: Record<Language, string> = {
-  de: 'Deutsch',
-  en: 'English',
-  fr: 'Français',
-  es: 'Español',
-  it: 'Italiano',
-  nl: 'Nederlands',
-  pl: 'Polski',
-  pt: 'Português',
-  sv: 'Svenska',
-  cs: 'Čeština',
-  hr: 'Hrvatski',
-};
+const TRANSLATIONS: Record<Language, Translations> = { de, en, fr, es, it, nl, pl, pt, sv, cs, hr };
 
 export const getTranslations = (language: Language): Translations => TRANSLATIONS[language];
-
-export function isLanguage(value: string | null | undefined): value is Language {
-  return !!value && Object.hasOwn(LANGUAGES, value);
-}

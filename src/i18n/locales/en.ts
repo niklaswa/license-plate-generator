@@ -1,5 +1,7 @@
 export const en = {
-  pageTitle: 'License Plate Generator',
+  pageTitle: 'Tesla License Plate Generator',
+  metaTitle: 'Tesla License Plate Generator – European Plates as PNG',
+  metaDescription: 'Create a custom license plate for your Tesla’s display: free, for 31 European countries, with seals, emblems and 3D styles. Download the PNG, load it via USB.',
   intro: 'Design a plate and download it as a PNG for the display in your Tesla.',
   preview: 'Preview',
   country: 'Country',
@@ -77,6 +79,16 @@ export const en = {
     'The recommended resolution for each image is 420 x 100 pixels. The maximum resolution is 420 x 200 pixels.',
     'Insert the prepared USB drive into the vehicle\'s USB port and navigate to Background → Image. If the files on the USB drive meet the requirements, the custom images will be available for selection from the menu.',
   ],
+  guideNote: 'In the car, you find the image under Toybox → Paint Shop. The text is already part of the image, so leave the plate’s text field empty.',
+  aboutTitle: 'Your own plate on the Tesla display',
+  about: [
+    'In the Paint Shop, a Tesla can show your own license plate image on the car on its display. This generator draws your plate the way it looks on the real car and saves it as a PNG in the right size. It is free, needs no account, and the image is created right in your browser.',
+    'German plates come with the registration seal and coat of arms of all 16 states, the inspection sticker, seasonal, electric (E) and historic (H) plates. Austrian plates have the arms of all nine states, Swiss plates those of all 26 cantons. You can also choose 3D, carbon and acrylic letters, custom colors, and effects such as dirt, scratches or snow.',
+    '“Copy link” lets you share your plate or continue editing it later. The project is open source and not affiliated with Tesla.',
+  ],
+  countriesTitle: 'License plates from 31 countries',
+  countriesIntro: 'All EU countries plus Liechtenstein, Norway, Switzerland and the United Kingdom, each in the colors and proportions used there.',
+  close: 'Close',
 };
 
 export type Translations = typeof en;
