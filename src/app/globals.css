@@ -79,7 +79,3 @@ body {
   background-repeat: no-repeat;
   background-size: 0.7rem;
 }
-
-@utility plate-shadow {
-  filter: drop-shadow(0 1px 1px rgb(20 30 45 / 0.35)) drop-shadow(0 10px 14px rgb(20 30 45 / 0.22));
-}
