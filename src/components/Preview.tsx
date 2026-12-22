@@ -4,7 +4,7 @@ import { configToHash } from '@/lib/plate/hash';
 import { getPlateText } from '@/lib/plate/countries';
 import type { PlateConfig } from '@/lib/plate/types';
 import { downloadPlate, RENDER_SCALE } from '@/lib/render/exportPlate';
-import { PlateCanvas } from './PlateCanvas';
+import { InteractivePlate } from './InteractivePlate';
 
 const MESSAGE_DURATION = 2000;
 
@@ -40,13 +40,8 @@ export function Preview({ config, t }: Props) {
   return (
     <section aria-label={t.preview} className="sticky top-0 z-10 border-y border-line bg-stage px-4 py-4 sm:py-8">
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 sm:gap-6">
-        <PlateCanvas
-          config={config}
-          scale={RENDER_SCALE}
-          label={getPlateText(config)}
-          className="plate-shadow max-h-28 max-w-full object-contain sm:max-h-44"
-        />
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <InteractivePlate config={config} scale={RENDER_SCALE} label={getPlateText(config)} />
+        <div className="relative flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           <button
             type="button"
             data-export
