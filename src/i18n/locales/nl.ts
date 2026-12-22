@@ -5,6 +5,7 @@ export const nl: Translations = {
   metaTitle: 'Tesla kentekenplaat generator – je eigen kenteken als PNG',
   metaDescription: 'Maak je eigen kentekenplaat voor het scherm van je Tesla: gratis, voor 31 landen, met wapens en 3D-stijlen. Download de PNG en laad hem via USB in de auto.',
   intro: 'Ontwerp een kentekenplaat en download die als PNG voor het scherm van je Tesla.',
+  teslaReferral: 'Tesla-referrallink',
   preview: 'Voorbeeld',
   country: 'Land',
   cityCode: 'Plaatscode',

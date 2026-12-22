@@ -5,6 +5,7 @@ export const fr: Translations = {
   metaTitle: 'Générateur de plaque d’immatriculation Tesla en PNG',
   metaDescription: 'Créez votre plaque d’immatriculation pour l’écran de votre Tesla : gratuit, pour 31 pays, avec blasons et styles 3D. Téléchargez le PNG et chargez-le par USB.',
   intro: 'Créez une plaque et téléchargez-la en PNG pour l’écran de votre Tesla.',
+  teslaReferral: 'Lien de parrainage Tesla',
   preview: 'Aperçu',
   country: 'Pays',
   cityCode: 'Code ville',

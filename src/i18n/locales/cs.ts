@@ -5,6 +5,7 @@ export const cs: Translations = {
   metaTitle: 'Generátor SPZ pro Teslu – vlastní značka jako PNG',
   metaDescription: 'Vytvořte si vlastní registrační značku pro displej Tesly: zdarma, pro 31 zemí, se znaky a 3D styly. Stáhněte si PNG a nahrajte ho do auta přes USB.',
   intro: 'Navrhněte si značku a stáhněte ji jako PNG pro displej ve své Tesle.',
+  teslaReferral: 'Doporučující odkaz Tesla',
   preview: 'Náhled',
   country: 'Země',
   cityCode: 'Kód města',

@@ -5,6 +5,7 @@ export const it: Translations = {
   metaTitle: 'Generatore di targhe per Tesla – la tua targa in PNG',
   metaDescription: 'Crea la tua targa per lo schermo della Tesla: gratis, per 31 Paesi, con stemmi e stili 3D. Scarica il PNG e caricalo in auto tramite USB.',
   intro: 'Crea una targa e scaricala come PNG per lo schermo della tua Tesla.',
+  teslaReferral: 'Link referral Tesla',
   preview: 'Anteprima',
   country: 'Paese',
   cityCode: 'Codice città',

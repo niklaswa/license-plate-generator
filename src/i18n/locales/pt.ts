@@ -5,6 +5,7 @@ export const pt: Translations = {
   metaTitle: 'Gerador de matrículas para Tesla – a sua matrícula em PNG',
   metaDescription: 'Crie a sua matrícula para o ecrã do Tesla: grátis, para 31 países, com brasões e estilos 3D. Descarregue o PNG e carregue-o no carro por USB.',
   intro: 'Crie uma matrícula e descarregue-a em PNG para o ecrã do seu Tesla.',
+  teslaReferral: 'Link de referência Tesla',
   preview: 'Pré-visualização',
   country: 'País',
   cityCode: 'Código cidade',

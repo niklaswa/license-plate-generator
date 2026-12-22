@@ -5,6 +5,7 @@ export const hr: Translations = {
   metaTitle: 'Generator registarskih tablica za Teslu – tablica kao PNG',
   metaDescription: 'Izradite vlastitu registarsku tablicu za zaslon Tesle: besplatno, za 31 državu, s grbovima i 3D stilovima. Preuzmite PNG i učitajte ga u auto putem USB-a.',
   intro: 'Izradite tablicu i preuzmite je kao PNG za zaslon u svojoj Tesli.',
+  teslaReferral: 'Tesla poveznica za preporuku',
   preview: 'Pregled',
   country: 'Država',
   cityCode: 'Mjesto',

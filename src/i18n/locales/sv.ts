@@ -5,6 +5,7 @@ export const sv: Translations = {
   metaTitle: 'Registreringsskylt-generator för Tesla – egen skylt som PNG',
   metaDescription: 'Skapa en egen registreringsskylt till skärmen i din Tesla: gratis, för 31 länder, med vapen och 3D-stilar. Ladda ner som PNG och för över till bilen via USB.',
   intro: 'Skapa en registreringsskylt och ladda ner den som PNG till skärmen i din Tesla.',
+  teslaReferral: 'Tesla-värvningslänk',
   preview: 'Förhandsgranskning',
   country: 'Land',
   cityCode: 'Stadskod',
