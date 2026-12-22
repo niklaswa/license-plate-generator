@@ -51,12 +51,17 @@ A Next.js application for generating European license plates as PNG images – o
 - **PNG Export**: Optimized at 420×100-200px for Tesla's license plate display
 - **URL State**: Shareable configuration via URL hash
 
+### 🖥️ Command Line
+- **Same images without a browser**: All countries, styles and effects, drawn directly in Node.js
+- **Batches**: Thousands of plates from one JSON file, rendered in several threads
+
 ## Technology Stack
 
 - **Framework**: Next.js 16 with App Router
 - **Language**: TypeScript
 - **UI**: React 19 with Tailwind CSS 4
 - **Rendering**: Canvas 2D for preview, thumbnails and PNG export, with lighting and effects calculated in a web worker
+- **Command line**: The same drawing code on [@napi-rs/canvas](https://github.com/Brooooooklyn/canvas), bundled with esbuild
 - **Tests**: Vitest
 - **Font**: EuroPlate TTF (FE-Schrift), TRATEX (closest publicly available match for Swedish plates)
 
@@ -86,6 +91,37 @@ npm run build
 npm start
 ```
 
+### Command Line
+
+```bash
+npm run build:cli
+
+# One plate
+node out-cli/index.mjs -c D --city-code M --letters AB --numbers 1234 --state BY --city München -o munich.png
+node out-cli/index.mjs -c GB --text "AB12 CDE" --uk-flag --style 3d-carbon-glossy --effects dirt,rain -o uk.png
+
+# As base64, or as a file through a pipe
+node out-cli/index.mjs -c NL --text "AB-123-C" --base64
+node out-cli/index.mjs -c NL --text "AB-123-C" -o - > dutch.png
+
+# All options
+node out-cli/index.mjs --help
+```
+
+Run `npm link` once to call it as `license-plate-gen` from anywhere.
+
+For many plates, describe them in a JSON file and run `node out-cli/index.mjs --batch plates.json --outdir plates`:
+
+```json
+[
+  { "filename": "german.png", "config": { "country": "D", "code": "M", "letters": "AB", "numbers": "1234", "region": "BY" } },
+  { "filename": "dutch.png", "config": { "country": "NL", "text": "AB-123-C", "effects": ["snow"] } },
+  { "filename": "uk.png", "scale": 5, "config": { "country": "GB", "text": "AB12 CDE", "ukFlag": true } }
+]
+```
+
+The settings are those of `PlateConfig` in `src/lib/plate/types.ts`. Whatever is missing gets the country's official look. Text that doesn't fit on a plate is an error and never shortened, so the images always show what the file says.
+
 ### Checks
 
 ```bash
@@ -98,6 +134,7 @@ npm run lint
 - `src/lib/plate`: countries, plate settings and the URL format
 - `src/lib/render`: drawing (`renderPlate.ts`), materials (`materials.ts`) and effects (`effects/`)
 - `src/components`: the user interface
+- `cli`: the command line tool; `cli/node` replaces the few modules that need a browser
 - `src/i18n`: translations
 
 To add a country, add its code to `types.ts` and an entry to `countries.ts`.
