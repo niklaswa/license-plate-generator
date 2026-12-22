@@ -1,6 +1,6 @@
 # License Plate Generator
 
-A Next.js application for generating EU license plates as PNG images – optimized for Tesla's license plate display feature.
+A Next.js application for generating European license plates as PNG images – optimized for Tesla's license plate display feature.
 
 **🌐 [Try it live](https://license-plate.niklas.top)**
 
@@ -9,8 +9,8 @@ A Next.js application for generating EU license plates as PNG images – optimiz
 ## Features
 
 ### 🌍 Multi-Country Support
-- **27 EU Countries**: Generate plates for all EU member states
-- **Country-specific styling**: Automatic colors/formats per country (yellow for NL/LU/CY, red text for Belgium, etc.)
+- **31 Countries**: All EU member states plus Liechtenstein, Norway, Switzerland and the United Kingdom
+- **Country-specific styling**: Automatic colors/formats per country (yellow for the Netherlands and Luxembourg, red text for Belgium, etc.), based on the plates on Wikipedia
 - **Right-side bands**: Support for French, Italian, and Portuguese regional codes
 - **Swedish Plates**: Special support with Normal/Personalized types and Tratex font (closest publicly available match)
 
@@ -41,7 +41,8 @@ A Next.js application for generating EU license plates as PNG images – optimiz
 
 ### 🎨 Customization Options
 - **Plate Width**: Standard (520mm) or compact
-- **Plate Styles**: Normal, 3D Black (matte/glossy), 3D Carbon (matte/glossy)
+- **Plate Styles**: Normal, Acrylic, 3D Black (matte/glossy), 3D Carbon (matte/glossy), lit with embossing, reflections and shadows
+- **Extra Effects**: Scratches, dirt, dead bugs, bird droppings, raindrops, snow and an autumn leaf, combinable with every style
 - **Plate Types**: Normal or Personalized (Swedish plates only)
 - **Custom Colors**: Configurable font and background colors
 - **EuroPlate Font**: Authentic appearance with FE-Schrift typeface
@@ -50,45 +51,20 @@ A Next.js application for generating EU license plates as PNG images – optimiz
 - **PNG Export**: Optimized at 420×100-200px for Tesla's license plate display
 - **URL State**: Shareable configuration via URL hash
 
-### 🖥️ CLI
-Generate license plate PNGs from the command line — no browser required (uses Puppeteer under the hood).
-
-```bash
-# Single plate
-license-plate-gen -c D --city-code M --letters AB --numbers 1234 -o german.png
-
-# Batch mode
-license-plate-gen --batch plates.json --outdir ./output
-
-# Output as base64
-license-plate-gen -c NL --text "AB-123-C" --base64
-```
-
-Supports all the same options as the web app: country, style, colors, scale, and more. Run `license-plate-gen --help` for the full list.
-
-**Batch mode** accepts a JSON file with an array of plates to generate at once:
-```json
-[
-  { "filename": "german.png", "config": { "country": "D", "cityCode": "M", "letters": "AB", "numbers": "1234" } },
-  { "filename": "dutch.png", "config": { "country": "NL", "plateText": "AB-123-C" } },
-  { "filename": "uk.png", "scale": 5, "config": { "country": "GB", "plateText": "AB12 CDE", "showUKFlag": true } }
-]
-```
-
 ## Technology Stack
 
 - **Framework**: Next.js 16 with App Router
 - **Language**: TypeScript
 - **UI**: React 19 with Tailwind CSS 4
-- **Screenshot**: modern-screenshot for cross-browser PNG export
-- **CLI**: Node.js with Puppeteer for headless rendering
+- **Rendering**: Canvas 2D for preview, thumbnails and PNG export, with lighting and effects calculated in a web worker
+- **Tests**: Vitest
 - **Font**: EuroPlate TTF (FE-Schrift), TRATEX (closest publicly available match for Swedish plates)
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 20+ installed
+- Node.js 20.9+ installed
 - npm or yarn
 
 ### Installation
@@ -110,24 +86,23 @@ npm run build
 npm start
 ```
 
-### CLI Usage
-
-The CLI requires the web app to be built first (it serves the static export locally):
+### Checks
 
 ```bash
-# Build the web app + CLI
-npm run build
-npm run build:cli
-
-# Generate a plate
-node out-cli/index.js -c D --city-code M --letters AB --numbers 1234 -o plate.png
+npm test
+npm run lint
 ```
 
-Or install globally via npm:
-```bash
-npm install -g license-plate-gen
-license-plate-gen --help
-```
+## Project Structure
+
+- `src/lib/plate`: countries, plate settings and the URL format
+- `src/lib/render`: drawing (`renderPlate.ts`), materials (`materials.ts`) and effects (`effects/`)
+- `src/components`: the user interface
+- `src/i18n`: translations; every language has its own page, English at `/` and the others at `/de/`, `/fr/` and so on
+
+To add a country, add its code to `types.ts` and an entry to `countries.ts`.
+
+To add a language, add it to `languages.ts`, its texts to `locales/` and `index.ts`, and a 1200×630 px preview image to `public/og`.
 
 ## License
 
