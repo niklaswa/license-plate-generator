@@ -1,6 +1,6 @@
 # License Plate Generator
 
-A Next.js application for generating EU license plates as PNG images – optimized for Tesla's license plate display feature.
+A Next.js application for generating European license plates as PNG images – optimized for Tesla's license plate display feature.
 
 **🌐 [Try it live](https://license-plate.niklas.top)**
 
@@ -9,8 +9,8 @@ A Next.js application for generating EU license plates as PNG images – optimiz
 ## Features
 
 ### 🌍 Multi-Country Support
-- **27 EU Countries**: Generate plates for all EU member states
-- **Country-specific styling**: Automatic colors/formats per country (yellow for NL/LU/CY, red text for Belgium, etc.)
+- **31 Countries**: All EU member states plus Liechtenstein, Norway, Switzerland and the United Kingdom
+- **Country-specific styling**: Automatic colors/formats per country (yellow for the Netherlands and Luxembourg, red text for Belgium, etc.), based on the plates on Wikipedia
 - **Right-side bands**: Support for French, Italian, and Portuguese regional codes
 - **Swedish Plates**: Special support with Normal/Personalized types and Tratex font (closest publicly available match)
 
@@ -41,7 +41,8 @@ A Next.js application for generating EU license plates as PNG images – optimiz
 
 ### 🎨 Customization Options
 - **Plate Width**: Standard (520mm) or compact
-- **Plate Styles**: Normal, 3D Black (matte/glossy), 3D Carbon (matte/glossy)
+- **Plate Styles**: Normal, Acrylic, 3D Black (matte/glossy), 3D Carbon (matte/glossy), lit with embossing, reflections and shadows
+- **Extra Effects**: Scratches, dirt, dead bugs, bird droppings, raindrops, snow and an autumn leaf, combinable with every style
 - **Plate Types**: Normal or Personalized (Swedish plates only)
 - **Custom Colors**: Configurable font and background colors
 - **EuroPlate Font**: Authentic appearance with FE-Schrift typeface
@@ -55,14 +56,15 @@ A Next.js application for generating EU license plates as PNG images – optimiz
 - **Framework**: Next.js 16 with App Router
 - **Language**: TypeScript
 - **UI**: React 19 with Tailwind CSS 4
-- **Screenshot**: modern-screenshot for cross-browser PNG export
+- **Rendering**: Canvas 2D for preview, thumbnails and PNG export, with lighting and effects calculated in a web worker
+- **Tests**: Vitest
 - **Font**: EuroPlate TTF (FE-Schrift), TRATEX (closest publicly available match for Swedish plates)
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ installed
+- Node.js 20.9+ installed
 - npm or yarn
 
 ### Installation
@@ -83,6 +85,22 @@ The app will be available at [http://localhost:3000](http://localhost:3000)
 npm run build
 npm start
 ```
+
+### Checks
+
+```bash
+npm test
+npm run lint
+```
+
+## Project Structure
+
+- `src/lib/plate`: countries, plate settings and the URL format
+- `src/lib/render`: drawing (`renderPlate.ts`), materials (`materials.ts`) and effects (`effects/`)
+- `src/components`: the user interface
+- `src/i18n`: translations
+
+To add a country, add its code to `types.ts` and an entry to `countries.ts`.
 
 ## License
 
