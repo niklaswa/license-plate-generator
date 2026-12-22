@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { parseArgs, type ParseArgsConfig } from 'node:util';
 import {
-  COUNTRY_CODES, DANISH_SIZES, PLATE_EFFECTS, PLATE_STYLES, PLATE_WIDTHS, type PlateConfig,
+  COUNTRY_CODES, DANISH_SIZES, FONT_CHOICES, PLATE_EFFECTS, PLATE_STYLES, PLATE_WIDTHS, type PlateConfig,
 } from '../src/lib/plate/types';
 import { CliError } from './errors';
 
@@ -38,6 +38,7 @@ Plate:
 Look:
       --style <name>         ${wrap(PLATE_STYLES)}
       --effects <a,b>        ${wrap(PLATE_EFFECTS)}
+      --font <name>          ${wrap(FONT_CHOICES)}
       --width <name>         ${PLATE_WIDTHS.join(', ')}
       --font-color <#hex>
       --bg-color <#hex>
@@ -90,6 +91,7 @@ const OPTIONS = {
   'no-hu': { type: 'boolean' },
   style: { type: 'string' },
   effects: { type: 'string' },
+  font: { type: 'string' },
   width: { type: 'string' },
   'font-color': { type: 'string' },
   'bg-color': { type: 'string' },
@@ -143,6 +145,7 @@ export function readArguments(argv: string[]): Arguments {
     showInspection: values['no-hu'] ? false : undefined,
     style: values.style,
     effects: values.effects?.split(',').map((effect) => effect.trim()),
+    font: values.font,
     width: values.width,
     textColor: values['font-color'],
     backgroundColor: values['bg-color'],

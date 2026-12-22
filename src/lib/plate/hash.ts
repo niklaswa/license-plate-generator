@@ -2,7 +2,7 @@ import { createConfig } from './config';
 import { COUNTRIES, sanitizeText, type TextKey } from './countries';
 import { REGIONS } from './regions';
 import {
-  COUNTRY_CODES, DANISH_SIZES, PLATE_EFFECTS, PLATE_STYLES, PLATE_WIDTHS, SUFFIXES, type PlateConfig,
+  COUNTRY_CODES, DANISH_SIZES, FONT_CHOICES, PLATE_EFFECTS, PLATE_STYLES, PLATE_WIDTHS, SUFFIXES, type PlateConfig,
 } from './types';
 
 /**
@@ -48,6 +48,7 @@ export function configToHash(config: PlateConfig): string {
   if (config.danishClassic) params.set('dkStyle', 'classic');
   if (config.danishSize !== 'type1') params.set('dkType', config.danishSize);
 
+  if (config.font !== 'auto') params.set('fontType', config.font);
   if (config.width !== 'standard') params.set('width', config.width);
   if (config.style !== 'normal') params.set('style', config.style);
   if (config.effects.length > 0) params.set('effects', config.effects.join(','));
@@ -83,6 +84,7 @@ export function parseHash(hash: string): PlateConfig {
     evStrip: params.get('ev') === '1',
     danishClassic: params.get('dkStyle') === 'classic',
     danishSize: oneOf(DANISH_SIZES, params.get('dkType'), 'type1'),
+    font: oneOf(FONT_CHOICES, params.get('fontType'), 'auto'),
     width: oneOf(PLATE_WIDTHS, params.get('width'), 'standard'),
     style: oneOf(PLATE_STYLES, params.get('style'), 'normal'),
     effects: PLATE_EFFECTS.filter((effect) => params.get('effects')?.split(',').includes(effect)),

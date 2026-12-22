@@ -17,8 +17,8 @@ describe('plate settings', () => {
   });
 
   it('understands every kind of option', () => {
-    expect(plate('-c', 'D', '--state', 'BY', '--season', '4-10', '--hu-month', '3', '--no-plakette', '--effects', 'dirt,leaf', '--bg-color', '#ffff00')).toMatchObject({
-      region: 'BY', season: { start: 4, end: 10 }, inspectionMonth: 3, showEmblem: false, showInspection: true, effects: ['dirt', 'leaf'], backgroundColor: '#ffff00',
+    expect(plate('-c', 'D', '--state', 'BY', '--season', '4-10', '--hu-month', '3', '--no-plakette', '--effects', 'dirt,leaf', '--bg-color', '#ffff00', '--font', 'tratex')).toMatchObject({
+      region: 'BY', season: { start: 4, end: 10 }, inspectionMonth: 3, showEmblem: false, showInspection: true, effects: ['dirt', 'leaf'], backgroundColor: '#ffff00', font: 'tratex',
     });
     expect(plate('-c', 'DK', '--danish-variant', 'classic', '--danish-plate-type', 'type3')).toMatchObject({ danishClassic: true, danishSize: 'type3' });
   });
@@ -37,6 +37,7 @@ describe('plate settings', () => {
     [['-c', 'D', '--suffix', 'X'], 'Invalid suffix'],
     [['-c', 'D', '--state', 'XX'], 'Invalid state'],
     [['-c', 'NL', '--state', 'BY'], 'have no state'],
+    [['-c', 'D', '--font', 'comic-sans'], 'Invalid font'],
     [['-c', 'D', '--font-color', 'red'], 'Invalid font color'],
     [['-c', 'D', '--hu-month', '13'], 'Invalid inspection month'],
     [['-c', 'D', '--season', 'summer'], 'Invalid season'],

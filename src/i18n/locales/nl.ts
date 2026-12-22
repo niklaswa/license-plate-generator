@@ -16,6 +16,8 @@ export const nl: Translations = {
   city: 'Stad',
   plateWidth: 'Breedte',
   plateStyle: 'Stijl',
+  font: 'Lettertype',
+  fontAuto: 'Automatisch',
   plateType: 'Kenteken type',
   inspectionYear: 'APK Jaar',
   inspectionMonth: 'APK Maand',

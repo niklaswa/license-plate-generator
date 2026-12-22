@@ -16,6 +16,8 @@ export const it: Translations = {
   city: 'Città',
   plateWidth: 'Larghezza',
   plateStyle: 'Stile',
+  font: 'Carattere',
+  fontAuto: 'Automatico',
   plateType: 'Tipo targa',
   inspectionYear: 'Anno revisione',
   inspectionMonth: 'Mese revisione',

@@ -25,6 +25,7 @@ export function createConfig(country: CountryCode): PlateConfig {
     evStrip: false,
     danishClassic: false,
     danishSize: 'type1',
+    font: 'auto',
     width: 'standard',
     style: 'normal',
     effects: [],

@@ -3,7 +3,7 @@ import { COUNTRIES, sanitizeText, type TextKey } from '../src/lib/plate/countrie
 import { isHexColor, MAX_CITY_LENGTH } from '../src/lib/plate/hash';
 import { REGIONS } from '../src/lib/plate/regions';
 import {
-  COUNTRY_CODES, DANISH_SIZES, PLATE_EFFECTS, PLATE_STYLES, PLATE_WIDTHS, SUFFIXES, type PlateConfig,
+  COUNTRY_CODES, DANISH_SIZES, FONT_CHOICES, PLATE_EFFECTS, PLATE_STYLES, PLATE_WIDTHS, SUFFIXES, type PlateConfig,
 } from '../src/lib/plate/types';
 import { CliError } from './errors';
 
@@ -59,6 +59,7 @@ const SETTINGS: Record<keyof PlateConfig, { label: string; check: Check }> = {
   evStrip: { label: 'evStrip', check: isBoolean },
   danishClassic: { label: 'Danish variant', check: isBoolean },
   danishSize: { label: 'Danish plate type', check: oneOf(DANISH_SIZES) },
+  font: { label: 'font', check: oneOf(FONT_CHOICES) },
   width: { label: 'width', check: oneOf(PLATE_WIDTHS) },
   style: { label: 'plate style', check: oneOf(PLATE_STYLES) },
   effects: {

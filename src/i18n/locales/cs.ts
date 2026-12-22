@@ -16,6 +16,8 @@ export const cs: Translations = {
   city: 'Město',
   plateWidth: 'Šířka',
   plateStyle: 'Styl',
+  font: 'Písmo',
+  fontAuto: 'Automaticky',
   plateType: 'Typ SPZ',
   inspectionYear: 'Rok STK',
   inspectionMonth: 'Měsíc STK',

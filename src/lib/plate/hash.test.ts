@@ -18,6 +18,7 @@ describe('URL hash', () => {
       showEmblem: false,
       style: '3d-carbon-matte' as const,
       effects: ['dirt' as const, 'leaf' as const],
+      font: 'tratex' as const,
       width: 'compact' as const,
       textColor: '#123456',
     };
@@ -39,8 +40,8 @@ describe('URL hash', () => {
   });
 
   it('falls back to valid values', () => {
-    const config = parseHash('#country=XX&style=neon&huMonth=13&fontColor=red&state=ZZ&numbers=12a45678');
-    expect(config).toMatchObject({ country: 'D', style: 'normal', inspectionMonth: 7, textColor: '#000000', numbers: '1245' });
+    const config = parseHash('#country=XX&style=neon&fontType=comic-sans&huMonth=13&fontColor=red&state=ZZ&numbers=12a45678');
+    expect(config).toMatchObject({ country: 'D', style: 'normal', font: 'auto', inspectionMonth: 7, textColor: '#000000', numbers: '1245' });
   });
 });
 

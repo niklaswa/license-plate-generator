@@ -16,6 +16,8 @@ export const pt: Translations = {
   city: 'Cidade',
   plateWidth: 'Largura',
   plateStyle: 'Estilo',
+  font: 'Tipo de letra',
+  fontAuto: 'Automático',
   plateType: 'Tipo de matrícula',
   inspectionYear: 'Ano inspeção',
   inspectionMonth: 'Mês inspeção',

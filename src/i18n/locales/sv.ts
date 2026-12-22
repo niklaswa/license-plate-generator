@@ -16,6 +16,8 @@ export const sv: Translations = {
   city: 'Stad',
   plateWidth: 'Bredd',
   plateStyle: 'Stil',
+  font: 'Typsnitt',
+  fontAuto: 'Automatiskt',
   plateType: 'Skylttyp',
   inspectionYear: 'Besiktningsår',
   inspectionMonth: 'Besiktningsmånad',

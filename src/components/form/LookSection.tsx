@@ -1,9 +1,9 @@
 import { useDeferredValue, useId } from 'react';
-import { ColorField, Segmented } from '@/components/ui/fields';
+import { ColorField, Segmented, Select } from '@/components/ui/fields';
 import type { UpdatePlate } from '@/hooks/usePlateConfig';
 import type { Translations } from '@/i18n';
-import { COUNTRIES } from '@/lib/plate/countries';
-import { PLATE_EFFECTS, PLATE_STYLES, type PlateConfig, type PlateEffect } from '@/lib/plate/types';
+import { COUNTRIES, FONTS } from '@/lib/plate/countries';
+import { FONT_CHOICES, PLATE_EFFECTS, PLATE_STYLES, type PlateConfig, type PlateEffect } from '@/lib/plate/types';
 import { PreviewOption } from './PreviewOption';
 import { Section } from './Section';
 
@@ -35,6 +35,11 @@ export function LookSection({ config, update, t }: Props) {
     snow: t.effectSnow,
     leaf: t.effectLeaf,
   };
+  const ownFont = Object.values(FONTS).find(({ font }) => font === spec.font)!;
+  const fontOptions = FONT_CHOICES.map((value) => ({
+    value,
+    label: value === 'auto' ? `${t.fontAuto} (${ownFont.name})` : FONTS[value].name,
+  }));
   const toggleEffect = (effect: PlateEffect, on: boolean) =>
     update({ effects: PLATE_EFFECTS.filter((other) => (other === effect ? on : config.effects.includes(other))) });
 
@@ -73,6 +78,8 @@ export function LookSection({ config, update, t }: Props) {
           ))}
         </div>
       </fieldset>
+
+      <Select label={t.font} value={config.font} options={fontOptions} onChange={(font) => update({ font })} />
 
       <Segmented
         label={t.plateWidth}
