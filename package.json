@@ -2,14 +2,19 @@
   "name": "license-plate-gen",
   "version": "0.1.0",
   "private": true,
+  "bin": {
+    "license-plate-gen": "./out-cli/index.mjs"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:cli": "node cli/build.mjs",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run"
   },
   "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
     "next": "16.0.10",
     "react": "19.2.1",
     "react-dom": "19.2.1"
@@ -20,6 +25,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.0.10",
     "tailwindcss": "^4",
