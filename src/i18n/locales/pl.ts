@@ -5,6 +5,7 @@ export const pl: Translations = {
   metaTitle: 'Generator tablic rejestracyjnych do Tesli – plik PNG',
   metaDescription: 'Stwórz własną tablicę rejestracyjną na ekran Tesli: za darmo, dla 31 krajów, z herbami i stylami 3D. Pobierz plik PNG i wgraj go do auta przez USB.',
   intro: 'Zaprojektuj tablicę i pobierz ją jako PNG na ekran swojej Tesli.',
+  teslaReferral: 'Link polecający Tesla',
   preview: 'Podgląd',
   country: 'Kraj',
   cityCode: 'Kod miasta',

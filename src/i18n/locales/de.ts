@@ -5,6 +5,7 @@ export const de: Translations = {
   metaTitle: 'Tesla Kennzeichen Generator – eigenes Kennzeichen als PNG',
   metaDescription: 'Eigenes Kennzeichen für das Tesla-Display erstellen: kostenlos, für 31 Länder, mit Plaketten, Saison, E und H. Als PNG herunterladen und per USB ins Auto.',
   intro: 'Kennzeichen gestalten und als PNG für die Anzeige im Tesla herunterladen.',
+  teslaReferral: 'Tesla-Empfehlungslink',
   preview: 'Vorschau',
   country: 'Land',
   cityCode: 'Ort',

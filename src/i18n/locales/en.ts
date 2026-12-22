@@ -3,6 +3,7 @@ export const en = {
   metaTitle: 'Tesla License Plate Generator – European Plates as PNG',
   metaDescription: 'Create a custom license plate for your Tesla’s display: free, for 31 European countries, with seals, emblems and 3D styles. Download the PNG, load it via USB.',
   intro: 'Design a plate and download it as a PNG for the display in your Tesla.',
+  teslaReferral: 'Tesla referral link',
   preview: 'Preview',
   country: 'Country',
   cityCode: 'City Code',
