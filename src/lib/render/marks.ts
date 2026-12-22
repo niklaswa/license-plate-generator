@@ -49,6 +49,27 @@ export function drawMark(ctx: Context, mark: Mark, x: number, y: number, color: 
   }
 }
 
+/** Adds the outline of a mark's hologram or foil to the current path. */
+export function traceReflectiveMark(ctx: Context, mark: Mark, x: number, y: number) {
+  const disc = (centerY: number, radius: number) => {
+    ctx.moveTo(x + radius, centerY);
+    ctx.arc(x, centerY, radius, 0, Math.PI * 2);
+  };
+  switch (mark) {
+    case 'bulgaria':
+      return disc(y, 6);
+    case 'czechia':
+      disc(y - 18, 13);
+      return disc(y + 18, 13);
+    case 'greece':
+      return disc(y - 20, 12);
+    case 'malta':
+      return ctx.rect(x - 9, y - 9, 18, 18);
+    case 'poland':
+      return ctx.rect(x - 8, y - 13, 16, 28);
+  }
+}
+
 function drawDash(ctx: Context, x: number, y: number, color: string) {
   ctx.fillStyle = color;
   ctx.fillRect(x - 11, y + 0.5, 22, 9); // same height as the font's hyphen

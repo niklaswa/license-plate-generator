@@ -7,8 +7,10 @@ import { drawMark } from './marks';
 import { is3d } from './materials';
 import { drawPlateText } from './plateText';
 import { drawInspectionSticker, drawRegistrationSeal } from './seals';
+import type { CleanMask } from './shade';
 import { shadeInWorker } from './shadeInWorker';
 import { drawCircle, drawContained, fillRoundedRect } from './shapes';
+import { createShine, type Shine } from './shine';
 import { createMask, type Color, type Surface } from './surface';
 import { drawLabel, layoutText, plateFontSize, plateFontString, drawRun, type Context } from './text';
 
@@ -20,6 +22,16 @@ const CORNER_RADIUS = 9;
  * here, so they always look the same.
  */
 export async function renderPlate(config: PlateConfig, scale: number): Promise<HTMLCanvasElement> {
+  return (await render(config, scale, false)).image;
+}
+
+/** Also returns what is needed to let light move across the plate. */
+export async function renderPlateWithShine(config: PlateConfig, scale: number): Promise<{ image: HTMLCanvasElement; shine: Shine }> {
+  const { image, layout, images, clean } = await render(config, scale, true);
+  return { image, shine: createShine({ image, scale, layout, images, style: config.style, clean }) };
+}
+
+async function render(config: PlateConfig, scale: number, findClean: boolean) {
   const images = await loadPlateAssets(config);
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
@@ -30,18 +42,27 @@ export async function renderPlate(config: PlateConfig, scale: number): Promise<H
   ctx.scale(scale, scale);
   drawPlate(ctx, config, layout, images);
 
-  const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const surface: Surface = { width: canvas.width, height: canvas.height, scale, pixels: image.data };
+  const { width, height } = canvas;
+  const surface: Surface = { width, height, scale, pixels: ctx.getImageData(0, 0, width, height).data };
   const letters = createMask(surface, (mask) => drawPlateText(mask, layout.texts, '#000000'));
   const rim = createMask(surface, (mask) => drawRim(mask, layout));
-  const pixels = await shadeInWorker({
+  const { pixels, clean } = await shadeInWorker({
     surface,
     relief: { letters, rim },
     style: config.style,
     effects: config.effects,
     textColor: parseColor(config.textColor),
+    findClean,
   });
-  ctx.putImageData(new ImageData(pixels, canvas.width, canvas.height), 0, 0);
+  ctx.putImageData(new ImageData(pixels, width, height), 0, 0);
+  return { image: canvas, layout, images, clean: clean && toCanvas(clean, width, height) };
+}
+
+function toCanvas(pixels: CleanMask, width: number, height: number): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  canvas.getContext('2d')!.putImageData(new ImageData(pixels, width, height), 0, 0);
   return canvas;
 }
 
