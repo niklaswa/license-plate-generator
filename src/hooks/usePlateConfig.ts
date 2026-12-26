@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { createConfig } from '@/lib/plate/config';
+import { changeConfig, createConfig } from '@/lib/plate/config';
 import { configToHash, parseHash } from '@/lib/plate/hash';
 import type { CountryCode, PlateConfig } from '@/lib/plate/types';
 
@@ -27,7 +27,7 @@ export function usePlateConfig() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const update: UpdatePlate = (changes) => setConfig((previous) => ({ ...previous, ...changes }));
+  const update: UpdatePlate = (changes) => setConfig((previous) => changeConfig(previous, changes));
 
   const selectCountry = (country: CountryCode) => {
     drafts.set(config.country, config);

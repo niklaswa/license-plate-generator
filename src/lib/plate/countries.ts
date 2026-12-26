@@ -1,5 +1,6 @@
+import { getFrenchRegion, getMainDepartment } from './frenchDepartments';
 import { getIrishCounty } from './irishCounties';
-import { getRegion } from './regions';
+import { getRegion, REGIONS } from './regions';
 import type { CountryCode, FontChoice, PlateConfig } from './types';
 
 /**
@@ -40,12 +41,25 @@ export interface Seal {
 }
 
 /** Small national stickers and stamps, drawn in render/marks.ts. */
-export type Mark = 'belgium' | 'bulgaria' | 'czechia' | 'greece' | 'italy' | 'malta' | 'poland';
+export type Mark = 'belgium' | 'bulgaria' | 'greece' | 'italy' | 'malta' | 'poland';
+
+/** Stickers with a year, drawn in render/yearStickers.ts. */
+export type YearSticker =
+  | { country: 'CZ'; inspection: { year: number; month: number } | null; registration: boolean }
+  | { country: 'EST' | 'LT' | 'N' | 'S'; year: number; month: number; plate: string };
+
+/** Small print above the letters, with a picture on each side. */
+export interface Caption {
+  text: string;
+  left?: string;
+  right?: string;
+}
 
 export type PlateItem =
   | { kind: 'text'; value: string }
   | { kind: 'dot' }
   | { kind: 'mark'; mark: Mark; width: number }
+  | { kind: 'yearSticker'; sticker: YearSticker; width: number }
   | { kind: 'emblem'; image: string; width: number; size: number; caption?: string }
   | {
       kind: 'seals';
@@ -89,13 +103,22 @@ export interface CountrySpec {
   stripes?: { colors: [string, string]; thickness: number };
   /** What showEmblem switches on and off: a coat of arms or a small seal. */
   emblem: 'arms' | 'seal' | null;
+  /** What showInspection switches on and off. */
+  yearSticker?: {
+    /** First and last year if it is no longer in use. */
+    years?: [first: number, last: number];
+    hasMonth: boolean;
+  };
   /** Initial values when the country is selected. */
   example: Partial<PlateConfig>;
   fields: (config: PlateConfig) => TextField[];
   /** What is printed on the plate, row by row. */
   rows: (config: PlateConfig) => PlateItem[][];
-  /** Small print above the letters. */
-  caption?: (config: PlateConfig) => string | null;
+  caption?: (config: PlateConfig) => Caption | null;
+  /** What looks different on some of the country's plates. */
+  variant?: (config: PlateConfig) => Partial<CountrySpec> | null;
+  /** Settings that follow from a change, e.g. the coat of arms from the town's code. */
+  follow?: (changes: Partial<PlateConfig>, config: PlateConfig) => Partial<PlateConfig>;
 }
 
 const RED = '#C8102E';
@@ -169,6 +192,30 @@ function withMark(mark: Mark, width: number, separator: ' ' | '-' = ' '): Partia
   };
 }
 
+/** Splits the text at the first space or, without one, between letters and digits. */
+function splitText(value: string): [string, string] {
+  const space = value.indexOf(' ');
+  if (space >= 0) return [value.slice(0, space), value.slice(space + 1)];
+  const end = value.match(/^(?:[^\d-]+(?=\d)|\d+(?=[^\d-]))/)?.[0].length ?? value.length;
+  return [value.slice(0, end), value.slice(end)];
+}
+
+/** Countries that used to have a sticker with the year between letters and digits. */
+function withYearSticker(
+  code: 'EST' | 'LT' | 'N' | 'S', width: number, years: [number, number], year: number, hasMonth = true,
+): Pick<CountrySpec, 'yearSticker' | 'rows'> & { example: Partial<PlateConfig> } {
+  return {
+    yearSticker: { years, hasMonth },
+    example: { showInspection: false, inspectionYear: year },
+    rows: (config) => {
+      const [start, end] = splitText(config.text);
+      if (!config.showInspection || !end) return [[text(config.text)]];
+      const sticker = { country: code, year: config.inspectionYear, month: config.inspectionMonth, plate: `${start} ${end}` };
+      return [[text(start), { kind: 'yearSticker', sticker, width }, text(end)]];
+    },
+  };
+}
+
 export const isMilitary = (config: PlateConfig) => config.country === 'D' && config.code === 'Y';
 
 /** A numeric district code marks German diplomatic and authority plates. */
@@ -177,6 +224,7 @@ const isDiplomatic = (config: PlateConfig) => /^\d+$/.test(config.code);
 const GERMANY = country('DE', '', {
   font: 'EuroPlate',
   emblem: 'arms',
+  yearSticker: { hasMonth: true },
   example: { code: 'N', letters: 'IK', numbers: '745', suffix: 'E', region: 'NW', city: 'Landeshauptstadt Düsseldorf' },
   fields: (config) => {
     const code: TextField = { key: 'code', label: 'cityCode', maxLength: 3, placeholder: 'M' };
@@ -264,14 +312,146 @@ const DENMARK = country('DK', 'AB12345', {
   },
 });
 
+const ESTONIAN_STICKER = withYearSticker('EST', 32, [2000, 2006], 2006);
+
+const ESTONIA = country('EE', '123 ABC', {
+  size: () => ({ width: 520, height: 113 }),
+  capHeight: () => 77,
+  borderWidth: 4,
+  ...ESTONIAN_STICKER,
+  example: { text: '123 ABC', ...ESTONIAN_STICKER.example },
+});
+
+const NORWEGIAN_STICKER = withYearSticker('N', 27, [2006, 2012], 2012, false);
+
+const NORWAY = country('NO', 'AB 12345', {
+  font: 'MyriadPro',
+  band: 'norway',
+  ...NORWEGIAN_STICKER,
+  example: { text: 'AB 12345', ...NORWEGIAN_STICKER.example },
+});
+
+const SWEDISH_STICKER = withYearSticker('S', 28, [2003, 2010], 2010);
+
 const SWEDEN = country('SE', 'ABC123', {
   font: 'Tratex',
+  yearSticker: SWEDISH_STICKER.yearSticker,
+  example: { text: 'ABC123', ...SWEDISH_STICKER.example },
   fields: (config) => config.personalized
     ? [{ key: 'text', label: 'personalizedText', maxLength: 7, placeholder: 'MYPLATE' }]
     : [{ key: 'text', label: 'lettersAndNumbers', maxLength: 6, placeholder: 'ABC123' }],
-  rows: (config) => [[text(
-    config.personalized ? config.text : config.text.slice(0, 3) + THIN_SPACE + config.text.slice(3, 6),
-  )]],
+  rows: (config) => {
+    if (config.personalized) return [[text(config.text)]];
+    const groups = [config.text.slice(0, 3), config.text.slice(3, 6)];
+    return config.showInspection ? SWEDISH_STICKER.rows({ ...config, text: groups.join(' ') }) : [[text(groups.join(THIN_SPACE))]];
+  },
+});
+
+const CZECHIA = country('CZ', '1A2 3456', {
+  borderWidth: 4,
+  emblem: 'seal',
+  yearSticker: { hasMonth: true },
+  rows: (config) => {
+    const index = config.text.indexOf(' ');
+    if (index < 0 || !(config.showEmblem || config.showInspection)) return [[text(config.text)]];
+    const sticker: YearSticker = {
+      country: 'CZ',
+      inspection: config.showInspection ? { year: config.inspectionYear, month: config.inspectionMonth } : null,
+      registration: config.showEmblem,
+    };
+    return [[text(config.text.slice(0, index)), { kind: 'yearSticker', sticker, width: 31 }, text(config.text.slice(index + 1))]];
+  },
+});
+
+const FRANCE = country('FR', 'AB-123-CD', {
+  hasRightBand: true,
+  emblem: 'arms',
+  example: { text: 'AB-123-CD', rightBand: '75', region: 'IDF' },
+  fields: () => [{ ...FREE_TEXT, placeholder: 'AB-123-CD' }, RIGHT_BAND],
+  follow: ({ region, rightBand }, config) => {
+    if (rightBand !== undefined) return { region: getFrenchRegion(rightBand) };
+    if (!region || getFrenchRegion(config.rightBand) === region) return {};
+    return { rightBand: getMainDepartment(region) };
+  },
+});
+
+const ALAND_BLUE = '#1F5FBF';
+
+const FINLAND = country('FI', 'ABC-123', {
+  size: () => ({ width: 442, height: 118 }),
+  capHeight: () => 72,
+  borderInset: 5,
+  variant: ({ region }) => region !== 'AX' ? null : {
+    band: 'none',
+    capHeight: () => 64,
+    borderColor: ALAND_BLUE,
+    borderInset: 0,
+    caption: () => ({ text: 'ÅLAND', left: '/coa/ax.svg', right: '/flags/ax.svg' }),
+  },
+  follow: ({ region }, config) => {
+    if (region === undefined) return {};
+    // Only what the visitor hasn't changed.
+    const looks = [{ text: 'ABC-123', textColor: '#000000' }, { text: 'ÅLG 798', textColor: ALAND_BLUE }];
+    const [from, to] = region === 'AX' ? looks : [looks[1], looks[0]];
+    return {
+      ...(config.text === from.text && { text: to.text }),
+      ...(config.textColor === from.textColor && { textColor: to.textColor }),
+    };
+  },
+});
+
+const ITALY = country('IT', '', {
+  ...withMark('italy', 10),
+  borderColor: null,
+  hasRightBand: true,
+  example: { text: 'AB 123CD', rightBand: 'RM' },
+  fields: () => [{ ...FREE_TEXT, placeholder: 'AB 123CD' }, { ...RIGHT_BAND, placeholder: 'RM' }, BAND_YEAR],
+  follow: ({ region, rightBand }, config) => {
+    if (rightBand !== undefined) return { region: REGIONS.I![rightBand] ? rightBand : '' };
+    if (region === undefined) return {};
+    return { rightBand: region || (REGIONS.I![config.rightBand] ? 'RM' : config.rightBand) };
+  },
+});
+
+const LITHUANIAN_STICKER = withYearSticker('LT', 31, [2004, 2018], 2018);
+
+const LITHUANIA = country('LT', 'ABC 123', {
+  emblem: 'arms',
+  yearSticker: LITHUANIAN_STICKER.yearSticker,
+  example: { text: 'ABC 123', ...LITHUANIAN_STICKER.example },
+  rows: (config) => {
+    const [row] = LITHUANIAN_STICKER.rows(config);
+    return [config.showEmblem ? [{ kind: 'emblem', image: '/coa/lt.svg', width: 26, size: 32 }, ...row] : row];
+  },
+  // The coat of arms only came in 2023, when the stickers were long gone.
+  follow: ({ showEmblem, showInspection }) => {
+    if (showInspection) return { showEmblem: false };
+    return showEmblem ? { showInspection: false } : {};
+  },
+});
+
+/** Slovenian towns are identified by the area's code and, unless it is the centre, their name. */
+const areaCode = (region: string) => region.slice(0, 2);
+
+const SLOVENIA = country('SI', 'LJ 123-AB', {
+  borderColor: '#6CC04A',
+  emblem: 'arms',
+  example: { text: 'LJ 123-AB', region: 'LJ' },
+  rows: (config) => {
+    const image = getRegion(config)?.image;
+    const code = areaCode(config.region);
+    if (!config.showEmblem || !image || !config.text.startsWith(code)) return [[text(config.text)]];
+    return [[text(code), { kind: 'emblem', image, width: 42, size: 48 }, text(config.text.slice(2).replace(/^[ -]+/, ''))]];
+  },
+  follow: ({ region, text: typed }, config) => {
+    if (typed !== undefined) {
+      const code = areaCode(typed);
+      return areaCode(config.region) === code ? {} : { region: REGIONS.SLO![code] ? code : '' };
+    }
+    if (!region || !config.text) return {};
+    const hasCode = REGIONS.SLO![areaCode(config.text)] !== undefined;
+    return { text: hasCode ? areaCode(region) + config.text.slice(2) : `${areaCode(region)} ${config.text}`.slice(0, FREE_TEXT.maxLength) };
+  },
 });
 
 export const COUNTRIES: Record<CountryCode, CountrySpec> = {
@@ -294,16 +474,12 @@ export const COUNTRIES: Record<CountryCode, CountrySpec> = {
   BG: country('BG', 'CB 1234 AB', withMark('bulgaria', 12)),
   CH: SWITZERLAND,
   CY: country('CY', 'ABC 123', { backgroundAlternatives: [YELLOW] }),
-  CZ: country('CZ', '1A2 3456', { borderWidth: 4, ...withMark('czechia', 28) }),
+  CZ: CZECHIA,
   DK: DENMARK,
   E: country('ES', '1234 BCD', { capHeight: () => 77 }),
-  EST: country('EE', '123 ABC', { size: () => ({ width: 520, height: 113 }), capHeight: () => 77, borderWidth: 4 }),
-  F: country('FR', 'AB-123-CD', {
-    hasRightBand: true,
-    example: { text: 'AB-123-CD', rightBand: '75' },
-    fields: () => [{ ...FREE_TEXT, placeholder: 'AB-123-CD' }, RIGHT_BAND],
-  }),
-  FIN: country('FI', 'ABC-123', { size: () => ({ width: 442, height: 118 }), capHeight: () => 72, borderInset: 5 }),
+  EST: ESTONIA,
+  F: FRANCE,
+  FIN: FINLAND,
   FL: country('LI', '12345', {
     size: () => ({ width: 500, height: 110 }),
     borderColor: null,
@@ -340,24 +516,21 @@ export const COUNTRIES: Record<CountryCode, CountrySpec> = {
     stripes: { colors: ['#FF0000', '#171796'], thickness: 1.5 },
     ...withEmblem({ label: 'cityCode', maxLength: 3, example: 'ZG' }, '1234-AB', () => ({ image: '/coa/hr.svg', width: 36, size: 50 })),
   }),
-  I: country('IT', 'AB 123 CD', {
-    ...withMark('italy', 10),
-    borderColor: null,
-    hasRightBand: true,
-    example: { text: 'AB 123CD', rightBand: 'RM' },
-    fields: () => [{ ...FREE_TEXT, placeholder: 'AB 123CD' }, { ...RIGHT_BAND, placeholder: 'RM' }, BAND_YEAR],
-  }),
+  I: ITALY,
   IRL: country('IE', '261-D-12345', {
     font: 'UKNumberPlate',
     capHeight: () => 70,
     borderWidth: 5,
-    caption: (config) => getIrishCounty(config.text)?.toUpperCase() ?? null,
+    caption: (config) => {
+      const county = getIrishCounty(config.text);
+      return county ? { text: county.toUpperCase() } : null;
+    },
   }),
   L: country('LU', 'AB 1234', { backgroundColor: '#F8BE2B' }),
-  LT: country('LT', 'ABC 123'),
+  LT: LITHUANIA,
   LV: country('LV', 'AB-1234', { textAlternatives: ['#4A9FD8'] }),
   M: country('MT', 'ABC 123', { font: 'EuroPlate', ...withMark('malta', 20) }),
-  N: country('NO', 'AB 12345', { font: 'MyriadPro', band: 'norway' }),
+  N: NORWAY,
   NL: country('NL', 'NLX-12-R', { backgroundColor: YELLOW }),
   P: country('PT', 'AA 16 AA'),
   PL: country('PL', 'WA 12345', {
@@ -372,8 +545,14 @@ export const COUNTRIES: Record<CountryCode, CountrySpec> = {
     textAlternatives: ['#0B7A4B'],
     ...withEmblem({ label: 'letters', maxLength: 2, example: 'AA' }, '328 AD', () => ({ image: '/coa/sk.svg', width: 30, size: 36 })),
   }),
-  SLO: country('SI', 'LJ 123-AB', { borderColor: '#6CC04A' }),
+  SLO: SLOVENIA,
 };
+
+/** The country's description, including what is special about this plate. */
+export function getSpec(config: PlateConfig): CountrySpec {
+  const spec = COUNTRIES[config.country];
+  return { ...spec, ...spec.variant?.(config) };
+}
 
 const FORBIDDEN: Record<NonNullable<TextField['allow']>, RegExp> = {
   digits: /[^0-9]/g,

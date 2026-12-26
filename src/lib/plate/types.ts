@@ -50,11 +50,12 @@ export interface PlateConfig {
   /** Vanity plate without the official spacing (S, DK). */
   personalized: boolean;
 
-  /** Federal state or canton, see regions.ts. Empty if the country has none. */
+  /** Federal state, canton, town etc., see regions.ts. Empty if there is none. */
   region: string;
   /** City name on the German registration seal. */
   city: string;
   showEmblem: boolean;
+  /** Sticker with a year, and mostly a month (D, CZ; until some years ago EST, LT, N, S). */
   showInspection: boolean;
   inspectionYear: number;
   inspectionMonth: number;

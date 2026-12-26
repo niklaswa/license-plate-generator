@@ -23,6 +23,14 @@ describe('plate settings', () => {
     expect(plate('-c', 'DK', '--danish-variant', 'classic', '--danish-plate-type', 'type3')).toMatchObject({ danishClassic: true, danishSize: 'type3' });
   });
 
+  it('adds what belongs to the coat of arms', () => {
+    expect(plate('-c', 'SLO', '--text', 'MB 123-AB')).toMatchObject({ region: 'MB' });
+    expect(plate('-c', 'F', '--text', 'AB-123-CD', '--state', 'BRE')).toMatchObject({ region: 'BRE', rightBand: '35' });
+    expect(plate('-c', 'F', '--state', 'BRE', '--right-band-text', '75')).toMatchObject({ region: 'BRE', rightBand: '75' });
+    expect(plate('-c', 'LT', '--text', 'ABC 123', '--hu', '--hu-year', '2013')).toMatchObject({ showEmblem: false, showInspection: true, inspectionYear: 2013 });
+    expect(plate('-c', 'GB', '--uk-flag', '--state', '')).toMatchObject({ region: '' });
+  });
+
   it('lets options win over JSON', () => {
     expect(plate('--config', '{"country":"NL","text":"AB-123-C","style":"acrylic"}', '--text', 'XY-999-Z')).toMatchObject({
       country: 'NL', text: 'XY-999-Z', style: 'acrylic',
@@ -36,6 +44,8 @@ describe('plate settings', () => {
     [['-c', 'D', '--effects', 'dirt,mud'], 'Invalid effects'],
     [['-c', 'D', '--suffix', 'X'], 'Invalid suffix'],
     [['-c', 'D', '--state', 'XX'], 'Invalid state'],
+    [['-c', 'D', '--state', ''], 'Invalid state'],
+    [['-c', 'F', '--state', 'BY'], 'Invalid state'],
     [['-c', 'NL', '--state', 'BY'], 'have no state'],
     [['-c', 'D', '--font', 'comic-sans'], 'Invalid font'],
     [['-c', 'D', '--font-color', 'red'], 'Invalid font color'],

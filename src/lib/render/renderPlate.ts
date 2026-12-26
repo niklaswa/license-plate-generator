@@ -1,6 +1,7 @@
-import { COUNTRIES, isMilitary, type CountrySpec } from '../plate/countries';
+import { getSpec, isMilitary, type Caption, type CountrySpec } from '../plate/countries';
+import { getRegion } from '../plate/regions';
 import type { PlateConfig } from '../plate/types';
-import { FLAGS, loadPlateAssets, type PlateImages } from './assets';
+import { getBandImage, loadPlateAssets, type PlateImages } from './assets';
 import { drawDinMark, drawEuBand, drawGermanFlagBand, drawNorwayBand, drawRightBand, drawUkBand } from './bands';
 import { CAPTION_HEIGHT, layoutPlate, type PlateLayout } from './layout';
 import { drawMark } from './marks';
@@ -12,7 +13,8 @@ import { shadeInWorker } from './shadeInWorker';
 import { drawCircle, drawContained, fillRoundedRect } from './shapes';
 import { createShine, type Shine } from './shine';
 import { createMask, type Color, type Surface } from './surface';
-import { drawLabel, layoutText, plateFontSize, plateFontString, drawRun, type Context } from './text';
+import { drawLabel, layoutText, plateFontSize, plateFontString, drawRun, measureLabel, type Context } from './text';
+import { drawYearSticker } from './yearStickers';
 
 const CORNER_RADIUS = 9;
 
@@ -79,7 +81,7 @@ function drawRim(ctx: Context, { outline, inner, border }: PlateLayout) {
 
 /** The flat print. */
 function drawPlate(ctx: Context, config: PlateConfig, layout: PlateLayout, images: PlateImages) {
-  const spec = COUNTRIES[config.country];
+  const spec = getSpec(config);
   const { plate, outline, inner, edge, border } = layout;
   const isAcrylic = config.style === 'acrylic';
   const borderColor = isAcrylic ? config.backgroundColor : spec.band === 'uk' ? null : spec.borderColor;
@@ -123,13 +125,15 @@ function drawStripes(ctx: Context, { plate, inner }: PlateLayout, { colors, thic
 }
 
 function drawBands(ctx: Context, config: PlateConfig, { band, rightBand }: PlateLayout, images: PlateImages) {
+  const imagePath = getBandImage(config);
+  const image = imagePath ? images.get(imagePath) : undefined;
   if (band) {
-    switch (COUNTRIES[config.country].band) {
+    switch (getSpec(config).band) {
       case 'norway':
-        drawNorwayBand(ctx, band, images.get(FLAGS.norway));
+        drawNorwayBand(ctx, band, image);
         break;
       case 'uk':
-        drawUkBand(ctx, band, { flag: images.get(FLAGS.uk), showFlag: config.ukFlag, electric: config.evStrip });
+        drawUkBand(ctx, band, { flag: image, code: config.region || 'UK', showFlag: config.ukFlag, electric: config.evStrip });
         break;
       default:
         if (isMilitary(config)) {
@@ -140,17 +144,24 @@ function drawBands(ctx: Context, config: PlateConfig, { band, rightBand }: Plate
         }
     }
   }
-  if (rightBand) drawRightBand(ctx, rightBand, config.rightBand, config.bandYear || null);
+  if (rightBand) {
+    drawRightBand(ctx, rightBand, config.country === 'I' ? 'I' : 'F', {
+      code: config.rightBand,
+      year: config.bandYear || null,
+      arms: image,
+      whiteField: image !== undefined && getRegion(config)?.isDark,
+    });
+  }
 }
 
 function drawContent(ctx: Context, config: PlateConfig, layout: PlateLayout, images: PlateImages) {
-  const { inner, band, texts, emblems, stickers, dots, marks, season } = layout;
+  const { inner, band, texts, emblems, stickers, dots, marks, yearStickers, season } = layout;
   const color = config.textColor;
 
-  const caption = COUNTRIES[config.country].caption?.(config);
+  const caption = getSpec(config).caption?.(config);
   if (caption) {
     const left = band ? band.x + band.width : inner.x;
-    drawLabel(ctx, caption, (left + inner.x + inner.width) / 2, inner.y + CAPTION_HEIGHT / 2, { capHeight: 12, bold: false, color });
+    drawCaption(ctx, caption, (left + inner.x + inner.width) / 2, inner.y + CAPTION_HEIGHT / 2, color, images);
   }
 
   for (const { inspection, seal, dash, item } of stickers) {
@@ -176,8 +187,22 @@ function drawContent(ctx: Context, config: PlateConfig, layout: PlateLayout, ima
 
   for (const { x, y } of dots) drawCircle(ctx, x, y, 5.5, { fill: color });
   for (const { mark, x, y } of marks) drawMark(ctx, mark, x, y, color);
+  for (const { sticker, x, y } of yearStickers) drawYearSticker(ctx, sticker, x, y);
   if (!is3d(config.style)) drawPlateText(ctx, texts, color);
   if (season && config.season) drawSeason(ctx, season.x, season.y, config.season, color);
+}
+
+/** With pictures at the sides, the text is set in a serif typeface. */
+function drawCaption(ctx: Context, { text, left, right }: Caption, x: number, y: number, color: string, images: PlateImages) {
+  const style = { capHeight: 12, bold: false, serif: Boolean(left || right) };
+  const offset = measureLabel(ctx, text, style) / 2 + 4;
+  const size = 17;
+  drawLabel(ctx, text, x, y, { ...style, color });
+  const pictures: [path: string | undefined, center: number][] = [[left, x - offset - size / 2], [right, x + offset + size / 2]];
+  for (const [path, center] of pictures) {
+    const image = path && images.get(path);
+    if (image) drawContained(ctx, image, { x: center - size / 2, y: y - size / 2, width: size, height: size });
+  }
 }
 
 /** First and last month in which a seasonal plate is valid. */
