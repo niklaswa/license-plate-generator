@@ -1,4 +1,4 @@
-import { COUNTRIES, getPlateFont, type Mark, type PlateItem, type PlateFont } from '../plate/countries';
+import { getPlateFont, getSpec, type Mark, type PlateItem, type PlateFont, type YearSticker } from '../plate/countries';
 import type { PlateConfig } from '../plate/types';
 import type { PlacedText } from './plateText';
 import { inset, type Rect } from './shapes';
@@ -39,6 +39,7 @@ export interface PlateLayout {
   stickers: { inspection: Circle | null; seal: Circle | null; dash: Rect | null; item: Extract<PlateItem, { kind: 'seals' }> }[];
   dots: { x: number; y: number }[];
   marks: { mark: Mark; x: number; y: number }[];
+  yearStickers: { sticker: YearSticker; x: number; y: number }[];
   season: { x: number; y: number } | null;
 }
 
@@ -49,7 +50,7 @@ interface Circle {
 }
 
 export function layoutPlate(ctx: Context, config: PlateConfig): PlateLayout {
-  const spec = COUNTRIES[config.country];
+  const spec = getSpec(config);
   const size = spec.size(config);
   const rows = spec.rows(config);
   const capHeight = spec.capHeight(config);
@@ -98,6 +99,7 @@ export function layoutPlate(ctx: Context, config: PlateConfig): PlateLayout {
     stickers: [],
     dots: [],
     marks: [],
+    yearStickers: [],
     season: config.season
       ? { x: inner.x + inner.width - SEASON_WIDTH / 2 - 2, y: inner.y + inner.height / 2 }
       : null,
@@ -136,6 +138,9 @@ export function layoutPlate(ctx: Context, config: PlateConfig): PlateLayout {
         case 'mark':
           layout.marks.push({ mark: item.mark, x: x + width / 2, y: centerY });
           break;
+        case 'yearSticker':
+          layout.yearStickers.push({ sticker: item.sticker, x: x + width / 2, y: centerY });
+          break;
         case 'emblem':
           layout.emblems.push({ ...item, box: { x, y: centerY - item.size / 2, width, height: item.size } });
           break;
@@ -167,6 +172,7 @@ function measureItem(ctx: Context, item: PlateItem, font: PlateFont, fontSize: n
     case 'dot':
       return { item, width: DOT_WIDTH };
     case 'mark':
+    case 'yearSticker':
     case 'emblem':
       return { item, width: item.width };
     case 'seals':

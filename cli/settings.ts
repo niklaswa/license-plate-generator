@@ -1,4 +1,4 @@
-import { createConfig } from '../src/lib/plate/config';
+import { changeConfig, createConfig } from '../src/lib/plate/config';
 import { COUNTRIES, sanitizeText, type TextKey } from '../src/lib/plate/countries';
 import { isHexColor, MAX_CITY_LENGTH } from '../src/lib/plate/hash';
 import { REGIONS } from '../src/lib/plate/regions';
@@ -36,7 +36,8 @@ const SETTINGS: Record<keyof PlateConfig, { label: string; check: Check }> = {
     check: (value, { country }) => {
       const regions = Object.keys(REGIONS[country as PlateConfig['country']] ?? {});
       if (regions.length === 0) return value === '' ? null : `${country} plates have no state.`;
-      return oneOf(regions)(value, {});
+      const isOptional = !['D', 'A', 'CH'].includes(country as string);
+      return oneOf(isOptional ? ['', ...regions] : regions)(value, {});
     },
   },
   city: {
@@ -94,7 +95,7 @@ export function createPlate(given: unknown): PlateConfig {
   // The example plate only appears if nothing of it was replaced.
   const isExample = !['code', 'letters', 'numbers', 'text', 'suffix', 'region'].some((key) => key in settings);
   const blank = { code: '', letters: '', numbers: '', text: '', suffix: '' as const, city: '' };
-  const config: PlateConfig = { ...base, ...(isExample ? {} : blank), ...settings };
+  const config = changeConfig({ ...base, ...(isExample ? {} : blank) }, settings);
   checkTexts(config, settings);
   return config;
 }

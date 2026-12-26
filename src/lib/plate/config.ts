@@ -34,3 +34,8 @@ export function createConfig(country: CountryCode): PlateConfig {
     ...spec.example,
   };
 }
+
+/** Applies a change and whatever follows from it on a real plate. */
+export function changeConfig(config: PlateConfig, changes: Partial<PlateConfig>): PlateConfig {
+  return { ...config, ...COUNTRIES[config.country].follow?.(changes, config), ...changes };
+}

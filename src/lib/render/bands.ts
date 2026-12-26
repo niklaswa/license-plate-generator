@@ -1,4 +1,4 @@
-import { drawContained, drawCircle, type Rect } from './shapes';
+import { drawContained, drawCircle, fillRoundedRect, type Rect } from './shapes';
 import { drawLabel, type Context } from './text';
 
 const EU_BLUE = '#003399';
@@ -46,12 +46,12 @@ export function drawNorwayBand(ctx: Context, band: Rect, flag: HTMLCanvasElement
   drawLabel(ctx, 'N', centerX(band), labelY(band), { capHeight: LABEL_HEIGHT, color: '#FFFFFF' });
 }
 
-export function drawUkBand(ctx: Context, band: Rect, options: { flag: HTMLCanvasElement | undefined; showFlag: boolean; electric: boolean }) {
-  const { flag, showFlag, electric } = options;
+export function drawUkBand(ctx: Context, band: Rect, options: { flag: HTMLCanvasElement | undefined; code: string; showFlag: boolean; electric: boolean }) {
+  const { flag, code, showFlag, electric } = options;
   if (electric) fillBand(ctx, band, EV_GREEN);
   if (!showFlag) return;
   if (flag) drawContained(ctx, flag, { x: centerX(band) - 16, y: symbolY(band) - 10, width: 32, height: 20 });
-  drawLabel(ctx, 'UK', centerX(band), labelY(band), {
+  drawLabel(ctx, code, centerX(band), labelY(band), {
     capHeight: 17, color: electric ? '#FFFFFF' : UK_BLUE, maxWidth: band.width - 10,
   });
 }
@@ -64,16 +64,42 @@ export function drawGermanFlagBand(ctx: Context, band: Rect) {
   });
 }
 
-/** French department or Italian province, the latter below the year. */
-export function drawRightBand(ctx: Context, band: Rect, code: string, year: string | null) {
+interface RightBandOptions {
+  code: string;
+  /** Italian year of registration. */
+  year: string | null;
+  arms: HTMLCanvasElement | undefined;
+  /** Puts dark logos on a white field. */
+  whiteField?: boolean;
+}
+
+/** French department below the region's emblem, or Italian province below the year. */
+export function drawRightBand(ctx: Context, band: Rect, country: 'F' | 'I', { code, year, arms, whiteField }: RightBandOptions) {
   fillBand(ctx, band, EU_BLUE);
-  if (year) {
-    drawCircle(ctx, centerX(band), symbolY(band) - 4, 15, { stroke: STAR_YELLOW, lineWidth: 2 });
-    drawLabel(ctx, year, centerX(band), symbolY(band) - 4, { capHeight: 13, color: STAR_YELLOW, maxWidth: 20 });
+  const x = centerX(band);
+  if (country === 'I' && arms) {
+    drawAutonomousProvince(ctx, band, { code, year, arms });
+    return;
   }
-  drawLabel(ctx, code, centerX(band), labelY(band), {
-    capHeight: LABEL_HEIGHT, color: '#FFFFFF', maxWidth: band.width - 10,
-  });
+  if (year) drawYear(ctx, x, symbolY(band) - 4, year);
+  if (whiteField) fillRoundedRect(ctx, { x: x - 19, y: symbolY(band) - 14, width: 38, height: 26 }, 1.5, '#FFFFFF');
+  if (arms) drawContained(ctx, arms, whiteField ? { x: x - 17.5, y: symbolY(band) - 12, width: 35, height: 22 } : { x: x - 17, y: symbolY(band) - 20, width: 34, height: 38 });
+  drawLabel(ctx, code, x, labelY(band), { capHeight: LABEL_HEIGHT, color: '#FFFFFF', maxWidth: band.width - 10 });
+}
+
+/** A large first and a small second letter leave room for the coat of arms. */
+function drawAutonomousProvince(ctx: Context, band: Rect, { code, year, arms }: RightBandOptions) {
+  const x = centerX(band);
+  const bottom = band.y + band.height - 10;
+  if (year) drawYear(ctx, x + 2, band.y + 21, year);
+  drawLabel(ctx, code.slice(0, 1), x - 10, bottom - 15, { capHeight: 30, color: '#FFFFFF', maxWidth: 17 });
+  drawLabel(ctx, code.slice(1), x + 10, bottom - 8, { capHeight: 16, color: '#FFFFFF', maxWidth: 13 });
+  if (arms) drawContained(ctx, arms, { x: x + 2, y: bottom - 38, width: 17, height: 19 });
+}
+
+function drawYear(ctx: Context, x: number, y: number, year: string) {
+  drawCircle(ctx, x, y, 15, { stroke: STAR_YELLOW, lineWidth: 2 });
+  drawLabel(ctx, year, x, y, { capHeight: 13, color: STAR_YELLOW, maxWidth: 20 });
 }
 
 function drawStar(ctx: Context, cx: number, cy: number, radius: number) {

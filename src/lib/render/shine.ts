@@ -1,5 +1,6 @@
 import type { PlateStyle } from '../plate/types';
 import { traceReflectiveMark } from './marks';
+import { traceYearSticker } from './yearStickers';
 import type { PlateLayout } from './layout';
 import type { PlateImages } from './assets';
 import { drawCircle, drawContained } from './shapes';
@@ -81,6 +82,7 @@ export function createShine({ image, scale, layout, images, style, clean }: Shin
       }
       ctx.beginPath();
       for (const { mark, x, y } of layout.marks) traceReflectiveMark(ctx, mark, x, y);
+      for (const { sticker, x, y } of layout.yearStickers) traceYearSticker(ctx, sticker, x, y);
       ctx.fill();
       for (const { box, image: path, caption } of layout.emblems) {
         const emblem = images.get(path);

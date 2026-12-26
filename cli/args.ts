@@ -21,14 +21,17 @@ Plate:
       --text <text>          Everything else: "AB12 CDE"
       --suffix <E|H>         Electric or historic (D)
       --state <code>         State or canton (D, A, CH): BY, W, ZH
+                             Region or town (F, SLO): BRE, LJ
+                             Special plates (FIN, GB, I): AX, SCO, BZ
       --city <name>          City on the registration seal (D)
-      --hu-year <year>       Inspection sticker (D)
-      --hu-month <1-12>      Inspection sticker (D)
+      --hu                   With the sticker of former years (EST, LT, N, S)
+      --hu-year <year>       Sticker (D, CZ, EST, LT, N, S)
+      --hu-month <1-12>      Sticker (D, CZ, EST, LT, S)
       --season <from-to>     Months of a seasonal plate (D): 4-10
       --right-band-text <text>  Right band (F, I): 75, RM
       --right-band-year <yy>    Right band (I): 27
       --personalized         Without the official spacing (S, DK)
-      --uk-flag              Flag on the left band (GB)
+      --uk-flag              Flag on the left band (GB), see --state for others
       --ev                   Green strip for electric cars (GB)
       --danish-variant <classic|eu>
       --danish-plate-type <${DANISH_SIZES.join('|')}>
@@ -77,6 +80,7 @@ const OPTIONS = {
   suffix: { type: 'string' },
   state: { type: 'string' },
   city: { type: 'string' },
+  hu: { type: 'boolean' },
   'hu-year': { type: 'string' },
   'hu-month': { type: 'string' },
   season: { type: 'string' },
@@ -142,7 +146,7 @@ export function readArguments(argv: string[]): Arguments {
     danishClassic: readDanishVariant(values['danish-variant']),
     danishSize: values['danish-plate-type'],
     showEmblem: values['no-plakette'] ? false : undefined,
-    showInspection: values['no-hu'] ? false : undefined,
+    showInspection: values['no-hu'] ? false : values.hu,
     style: values.style,
     effects: values.effects?.split(',').map((effect) => effect.trim()),
     font: values.font,

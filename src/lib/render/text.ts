@@ -21,6 +21,8 @@ export const PLATE_FONTS: Record<PlateFont, FontInfo> = {
 /** Font for small print such as the country code. */
 const LABEL_FONT = 'Arial, Helvetica, sans-serif';
 const LABEL_CAP_HEIGHT = 0.716;
+/** Arial is the only one of these that is certain to exist on a server. */
+const SERIF_FONT = '"Times New Roman", Arial, serif';
 
 /** The plate fonts have no glyphs for these, so give them a width in em. */
 const SPACE_WIDTHS: Record<string, number> = { [THIN_SPACE]: 0.2, [HAIR_SPACE]: 0.1 };
@@ -78,18 +80,37 @@ interface LabelOptions {
   color: string;
   maxWidth?: number;
   bold?: boolean;
+  serif?: boolean;
+  /** Width of an outline in the current stroke colour. */
+  outline?: number;
+}
+
+function labelFont({ capHeight, bold = true, serif = false }: Omit<LabelOptions, 'color'>): string {
+  return `${bold ? 'bold ' : ''}${capHeight / LABEL_CAP_HEIGHT}px ${serif ? SERIF_FONT : LABEL_FONT}`;
+}
+
+export function measureLabel(ctx: Context, value: string, options: Omit<LabelOptions, 'color'>): number {
+  ctx.save();
+  ctx.font = labelFont(options);
+  const { width } = ctx.measureText(value);
+  ctx.restore();
+  return width;
 }
 
 /** Small print, centred on a point and squeezed if it gets too wide. */
 export function drawLabel(ctx: Context, value: string, x: number, y: number, options: LabelOptions) {
-  const { capHeight, color, maxWidth = Infinity, bold = true } = options;
+  const { capHeight, color, maxWidth = Infinity, outline } = options;
   ctx.save();
-  ctx.font = `${bold ? 'bold ' : ''}${capHeight / LABEL_CAP_HEIGHT}px ${LABEL_FONT}`;
+  ctx.font = labelFont(options);
   ctx.fillStyle = color;
   ctx.textAlign = 'center';
   ctx.translate(x, y + capHeight / 2);
   const { width } = ctx.measureText(value);
   if (width > maxWidth) ctx.scale(maxWidth / width, 1);
+  if (outline) {
+    ctx.lineWidth = outline;
+    ctx.strokeText(value, 0, 0);
+  }
   ctx.fillText(value, 0, 0);
   ctx.restore();
 }

@@ -39,6 +39,16 @@ A Next.js application for generating European license plates as PNG images – o
 ### 🇭🇺🇸🇰 Hungarian & Slovak Plates
 - National coat of arms support
 
+### 🏷️ Emblems and stickers of other countries
+- **Czechia**: Registration sticker and red STK hexagon with month and year, each on its own
+- **Estonia, Lithuania, Norway, Sweden**: The stickers of former years with month and year, plus Lithuania's coat of arms (since 2023)
+- **Finland**: Blue plates of the Åland Islands with coat of arms and flag
+- **France**: Emblem of the region, matching the department
+- **Italy**: Coats of arms of Aosta, South Tyrol and Trentino
+- **Slovenia**: Coats of arms of 23 towns, matching the area code
+- **United Kingdom**: Union Flag, England, Scotland or Wales
+- Sources and licences of all these pictures: [public/coa/SOURCES.md](public/coa/SOURCES.md)
+
 ### 🎨 Customization Options
 - **Plate Width**: Standard (520mm) or compact
 - **Plate Styles**: Normal, Acrylic, 3D Black (matte/glossy), 3D Carbon (matte/glossy), lit with embossing, reflections and shadows

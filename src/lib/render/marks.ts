@@ -1,6 +1,6 @@
 import type { Mark } from '../plate/countries';
 import { drawCircle } from './shapes';
-import { drawLabel, type Context } from './text';
+import { drawLabel, drawTextOnArc, type Context } from './text';
 
 const SILVER = '#B9BDC1';
 const DARK_SILVER = '#8C9196';
@@ -11,23 +11,22 @@ const DARK_SILVER = '#8C9196';
  */
 export function drawMark(ctx: Context, mark: Mark, x: number, y: number, color: string) {
   switch (mark) {
-    case 'belgium': // embossed seal above the first dash
+    case 'belgium': // embossed seal above the first dash, dealer's sticker below
       drawDash(ctx, x, y, color);
-      drawCircle(ctx, x, y - 17, 6, { stroke: color, lineWidth: 1.2 });
-      drawCircle(ctx, x, y - 17, 2.5, { fill: color });
+      drawBelgianSeal(ctx, x, y - 28, color);
+      ctx.strokeStyle = SILVER;
+      ctx.lineWidth = 0.6;
+      ctx.strokeRect(x - 8, y + 24, 16, 16);
+      drawLabel(ctx, 'DIV', x, y + 28.5, { capHeight: 4, color: DARK_SILVER, bold: false });
+      ctx.fillStyle = SILVER;
+      for (const line of [33, 36]) ctx.fillRect(x - 5.5, y + line, 11, 1);
       break;
     case 'bulgaria':
       drawSilverSeal(ctx, x, y, 6);
       break;
-    case 'czechia': // registration sticker above, inspection sticker below
-      drawCircle(ctx, x, y - 18, 13, { fill: '#FFFFFF', stroke: '#C9CCD0', lineWidth: 1 });
-      drawHexagon(ctx, x, y - 18, 10, '#C8202F');
-      drawCircle(ctx, x, y - 18, 3.5, { fill: '#FFFFFF' });
-      drawCircle(ctx, x, y + 18, 13, { fill: '#FFFFFF', stroke: '#C9CCD0', lineWidth: 1.5 });
-      break;
     case 'greece': // seal above the dash
       drawDash(ctx, x, y, color);
-      drawSilverSeal(ctx, x, y - 20, 12);
+      drawGreekSeal(ctx, x, y - 20, color);
       break;
     case 'italy': // star in a cogwheel
       drawCircle(ctx, x, y, 4.5, { stroke: color, lineWidth: 1.6 });
@@ -58,11 +57,6 @@ export function traceReflectiveMark(ctx: Context, mark: Mark, x: number, y: numb
   switch (mark) {
     case 'bulgaria':
       return disc(y, 6);
-    case 'czechia':
-      disc(y - 18, 13);
-      return disc(y + 18, 13);
-    case 'greece':
-      return disc(y - 20, 12);
     case 'malta':
       return ctx.rect(x - 9, y - 9, 18, 18);
     case 'poland':
@@ -80,14 +74,33 @@ function drawSilverSeal(ctx: Context, x: number, y: number, radius: number) {
   drawCircle(ctx, x, y, radius * 0.6, { stroke: DARK_SILVER, lineWidth: 0.8 });
 }
 
-function drawHexagon(ctx: Context, x: number, y: number, radius: number, color: string) {
+/** Upright oval with a V-shaped sign. */
+function drawBelgianSeal(ctx: Context, x: number, y: number, color: string) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 0.9;
   ctx.beginPath();
-  for (let i = 0; i < 6; i++) {
-    const angle = (i * Math.PI) / 3;
-    ctx.lineTo(x + radius * Math.cos(angle), y + radius * Math.sin(angle));
-  }
+  ctx.ellipse(0, 0, 8.2, 13, 0, 0, Math.PI * 2);
+  ctx.moveTo(6.6, 0);
+  ctx.ellipse(0, 0, 6.6, 11.2, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.stroke(new Path2D('M-5,-6.5 L-1.4,7.5 Q0,9.5 1.4,7.5 L5,-6.5 M-3,-7.5 L0,3.5 L3,-7.5 Q0,-10 -3,-7.5'));
+  ctx.restore();
+}
+
+/** The cross on a shield, surrounded by "Hellenic Republic" and the ministry. */
+function drawGreekSeal(ctx: Context, x: number, y: number, color: string) {
+  drawCircle(ctx, x, y, 12, { stroke: color, lineWidth: 0.9 });
+  drawCircle(ctx, x, y, 6.6, { stroke: color, lineWidth: 0.7 });
+  drawTextOnArc(ctx, 'ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ', x, y, 8.2, { fontSize: 3.1, color, side: 'top' });
+  drawTextOnArc(ctx, '·Υ.Μ.Ε·', x, y, 10.4, { fontSize: 3.1, color, side: 'bottom' });
+  ctx.save();
+  ctx.translate(x, y);
   ctx.fillStyle = color;
-  ctx.fill();
+  // A shield with the cross left out.
+  ctx.fill(new Path2D('M-3.9,-4 H-.8 V-1 H-3.9Z M.8,-4 H3.9 V-1 H.8Z M-3.9,.6 H-.8 V4.6 Q-3.7,3.6 -3.9,.6Z M.8,.6 H3.9 Q3.7,3.6 .8,4.6Z'));
+  ctx.restore();
 }
 
 function drawMalteseCross(ctx: Context, x: number, y: number, radius: number) {

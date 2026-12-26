@@ -29,6 +29,7 @@ function details({ config, update, t, language }: Props): ReactNode {
       return (
         <div>
           <Checkbox label={t.ukFlag} checked={config.ukFlag} onChange={(ukFlag) => update({ ukFlag })} />
+          {config.ukFlag && <RegionSelect {...{ config, update }} label={t.flag} none="United Kingdom" />}
           <Checkbox label={t.evStrip} checked={config.evStrip} onChange={(evStrip) => update({ evStrip })} />
         </div>
       );
@@ -49,35 +50,101 @@ function details({ config, update, t, language }: Props): ReactNode {
           />
         </>
       );
-    default: {
-      const { emblem } = COUNTRIES[config.country];
-      if (!emblem) return null;
-      return (
-        <>
+    case 'FIN':
+      return <RegionSelect {...{ config, update }} label={t.plateType} none={t.plateTypeNormal} />;
+    default:
+      return hasDetails(config) && <CountryDetails {...{ config, update, t, language }} />;
+  }
+}
+
+/** Swedish vanity plates have no place for the sticker. */
+const hasYearSticker = (config: PlateConfig) =>
+  COUNTRIES[config.country].yearSticker !== undefined && !(config.country === 'S' && config.personalized);
+const hasDetails = (config: PlateConfig) => COUNTRIES[config.country].emblem !== null || hasYearSticker(config);
+
+function CountryDetails({ config, update, t, language }: Props) {
+  const { emblem, yearSticker } = COUNTRIES[config.country];
+  const lastYear = yearSticker?.years?.[1];
+  return (
+    <>
+      {emblem && (
+        <div>
           <Checkbox
             label={emblem === 'seal' ? t.showSeal : t.showEmblem}
             checked={config.showEmblem}
             onChange={(showEmblem) => update({ showEmblem })}
           />
-          {config.country === 'A' && config.showEmblem && <RegionSelect {...{ config, update, t }} />}
-        </>
-      );
-    }
+          {config.showEmblem && <CountryRegion {...{ config, update, t }} />}
+        </div>
+      )}
+      {hasYearSticker(config) && (
+        <StickerSettings
+          {...{ config, update, language }}
+          label={lastYear ? t.showOldSticker.replace('{year}', String(lastYear)) : t.showSticker}
+          monthLabel={t.stickerMonth}
+          yearLabel={t.stickerYear}
+        />
+      )}
+    </>
+  );
+}
+
+function CountryRegion({ config, update, t }: Omit<Props, 'language'>) {
+  switch (config.country) {
+    case 'A':
+      return <RegionSelect {...{ config, update }} label={t.state} />;
+    case 'F':
+    case 'SLO':
+      // Older links and unknown codes have no region.
+      return <RegionSelect {...{ config, update }} label={t.region} none={config.region ? undefined : '–'} />;
+    case 'I':
+      return <RegionSelect {...{ config, update }} label={t.plateType} none={t.plateTypeNormal} />;
+    default:
+      return null;
   }
 }
 
-function RegionSelect({ config, update, t }: Omit<Props, 'language'>) {
+interface RegionSelectProps extends Pick<Props, 'config' | 'update'> {
+  label: string;
+  /** Name of the choice without a region, if there is one. */
+  none?: string;
+}
+
+function RegionSelect({ config, update, label, none }: RegionSelectProps) {
   const options = Object.entries(REGIONS[config.country]!).map(([value, { name }]) => ({ value, label: name }));
-  return <Select label={t.state} value={config.region} options={options} onChange={(region) => update({ region })} />;
+  if (none !== undefined) options.unshift({ value: '', label: none });
+  return <Select label={label} value={config.region} options={options} onChange={(region) => update({ region })} />;
 }
 
 const YEARS_AHEAD = 4;
 
+function StickerSettings({ config, update, language, label, monthLabel, yearLabel }: Omit<Props, 't'> & Record<'label' | 'monthLabel' | 'yearLabel', string>) {
+  const { years: range, hasMonth } = COUNTRIES[config.country].yearSticker!;
+  const [first, last] = range ?? [new Date().getFullYear(), new Date().getFullYear() + YEARS_AHEAD];
+  // A shared link may contain a year outside the usual range.
+  const years = new Set([config.inspectionYear, ...Array.from({ length: last - first + 1 }, (_, i) => first + i)]);
+  return (
+    <div>
+      <Checkbox label={label} checked={config.showInspection} onChange={(showInspection) => update({ showInspection })} />
+      {config.showInspection && (
+        <Row>
+          {hasMonth && (
+            <Select label={monthLabel} value={config.inspectionMonth} options={monthOptions(language)} onChange={(inspectionMonth) => update({ inspectionMonth })} />
+          )}
+          <Select
+            label={yearLabel}
+            value={config.inspectionYear}
+            options={[...years].sort().map((year) => ({ value: year, label: String(year) }))}
+            onChange={(inspectionYear) => update({ inspectionYear })}
+          />
+        </Row>
+      )}
+    </div>
+  );
+}
+
 function GermanDetails({ config, update, t, language }: Props) {
   const { season } = config;
-  const thisYear = new Date().getFullYear();
-  // A shared link may contain a year outside the usual range.
-  const years = new Set([config.inspectionYear, ...Array.from({ length: YEARS_AHEAD + 1 }, (_, i) => thisYear + i)]);
   const months = monthOptions(language);
 
   return (
@@ -86,25 +153,17 @@ function GermanDetails({ config, update, t, language }: Props) {
         <Checkbox label={t.showEmblem} checked={config.showEmblem} onChange={(showEmblem) => update({ showEmblem })} />
         {config.showEmblem && (
           <Row>
-            <RegionSelect {...{ config, update, t }} />
+            <RegionSelect {...{ config, update }} label={t.state} />
             <TextInput label={t.city} value={config.city} maxLength={MAX_CITY_LENGTH} onChange={(city) => update({ city })} />
           </Row>
         )}
       </div>
-      <div>
-        <Checkbox label={t.showInspection} checked={config.showInspection} onChange={(showInspection) => update({ showInspection })} />
-        {config.showInspection && (
-          <Row>
-            <Select label={t.inspectionMonth} value={config.inspectionMonth} options={months} onChange={(inspectionMonth) => update({ inspectionMonth })} />
-            <Select
-              label={t.inspectionYear}
-              value={config.inspectionYear}
-              options={[...years].sort().map((year) => ({ value: year, label: String(year) }))}
-              onChange={(inspectionYear) => update({ inspectionYear })}
-            />
-          </Row>
-        )}
-      </div>
+      <StickerSettings
+        {...{ config, update, language }}
+        label={t.showInspection}
+        monthLabel={t.inspectionMonth}
+        yearLabel={t.inspectionYear}
+      />
       <div>
         <Checkbox label={t.season} checked={season !== null} onChange={(checked) => update({ season: checked ? { start: 4, end: 10 } : null })} />
         {season && (
